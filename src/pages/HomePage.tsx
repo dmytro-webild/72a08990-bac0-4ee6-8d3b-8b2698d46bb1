@@ -8,6 +8,7 @@ import ContactPanelForm from "@/components/sections/contact/ContactPanelForm";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkRise from "@/components/loaders/LoaderWordmarkRise";
+import ArtisanalBlanket from "@/components/models/ArtisanalBlanket";
 
 export default function HomePage() {
   return (
@@ -17,17 +18,15 @@ export default function HomePage() {
       />
 
       <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/can/model.f6f3982ffc0d.glb"
-        node="Artisanal Blanket"
+        model={<ArtisanalBlanket color="#faebe3" />}
         finishes={{
           "Soft knit wool material": {
-            color: "#282523",
-            metalness: 0.05,
-            roughness: 0.9
+            color: "#faebe3",
+            metalness: 0.02,
+            roughness: 0.92
           }
         }}
-        hide={[]}
-        scale={1.05}
+        scale={1.1}
       />
 
       <LoaderWordmarkRise
