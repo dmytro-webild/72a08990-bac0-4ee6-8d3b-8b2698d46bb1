@@ -18,12 +18,12 @@ export default function HomePage() {
       />
 
       <ModelStage
-        model={<ArtisanalBlanket color="#faebe3" />}
+        model={<ArtisanalBlanket color="#dccaad" />}
         finishes={{
           "Soft knit wool material": {
-            color: "#faebe3",
+            color: "#dccaad",
             metalness: 0.02,
-            roughness: 0.92
+            roughness: 0.82
           }
         }}
         scale={1.1}
