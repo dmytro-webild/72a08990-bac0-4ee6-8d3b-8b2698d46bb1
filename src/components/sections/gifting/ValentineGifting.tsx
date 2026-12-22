@@ -6,6 +6,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import Media from "@/components/kit/Media";
+import { isLaunched, getShopifyCartUrl } from "@/utils/isLaunched";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -27,6 +28,8 @@ export default function ValentineGifting({
   className,
 }: ValentineGiftingProps) {
   const kit = useKitMotion();
+  const launched = isLaunched();
+  const blushCartUrl = getShopifyCartUrl("blush", 1);
 
   return (
     <section id="gift" aria-label="Valentine's Gifting" className={cn("relative py-[var(--section-space)] text-foreground bg-background border-t border-border/30", className)}>
@@ -63,7 +66,9 @@ export default function ValentineGifting({
               <div className="flex items-start gap-3 p-3.5 rounded-[var(--radius-card)] bg-card border border-border/40">
                 <Gift className="size-5 text-accent shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-foreground">Doors open December 29 · Join the waitlist for first dibs</h4>
+                  <h4 className="text-sm font-semibold text-foreground">
+                    Now open · Buy 2, shipping's on us (US)
+                  </h4>
                   <p className="text-xs text-muted-foreground">Get first dibs on Blush, Ivory, Oat, Camel, Grey, and Coral.</p>
                 </div>
               </div>
@@ -78,8 +83,8 @@ export default function ValentineGifting({
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <MoreArrowPill text="Shop Blush Throw — $44.99" href="#product" />
-              <MoreArrowPill text="Get First Dibs" href="#contact" tone="light" />
+              <MoreArrowPill text="Shop Blush Throw — $44.99" href={launched ? blushCartUrl : "#product"} />
+              <MoreArrowPill text={launched ? "Buy Blush now" : "Get First Dibs"} href={launched ? blushCartUrl : "#contact"} tone="light" />
             </div>
           </motion.div>
 

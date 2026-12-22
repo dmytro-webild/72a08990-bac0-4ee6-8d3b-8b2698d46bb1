@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarPillLinks from "@/components/navbars/NavbarPillLinks";
 import FooterPanelWordmark from "@/components/sections/footer/FooterPanelWordmark";
+import { isLaunched } from "@/utils/isLaunched";
 
 export default function Layout() {
   return (
@@ -81,7 +82,7 @@ export default function Layout() {
               href: "#faq"
             },
             {
-              text: "Join Waitlist",
+              text: isLaunched() ? "Stay in the loop" : "Join Waitlist",
               href: "#contact"
             }
           ]}

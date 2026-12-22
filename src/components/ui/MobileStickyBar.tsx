@@ -1,8 +1,22 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { isLaunched, getShopifyCartUrl } from "@/utils/isLaunched";
 
 export default function MobileStickyBar() {
   const [show, setShow] = useState(false);
+  const [selectedColorId, setSelectedColorId] = useState("camel");
+  const launched = isLaunched();
+
+  useEffect(() => {
+    const handleColorChange = (e: Event) => {
+      const customEv = e as CustomEvent<string>;
+      if (customEv.detail) {
+        setSelectedColorId(customEv.detail);
+      }
+    };
+    window.addEventListener("wrapped:colorSelect", handleColorChange);
+    return () => window.removeEventListener("wrapped:colorSelect", handleColorChange);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,13 +51,15 @@ export default function MobileStickyBar() {
       <div className="mx-auto flex items-center justify-between gap-3 px-1">
         <div className="flex flex-col">
           <span className="text-xs font-bold text-foreground">Cloud Bubble Plush Throw</span>
-          <span className="text-[11px] text-muted-foreground">$44.99 · Doors open Dec 29</span>
+          <span className="text-[11px] text-muted-foreground">
+            {launched ? "$44.99 · Buy 2, shipping's on us" : "$44.99 · Doors open Dec 29"}
+          </span>
         </div>
         <a
-          href="#contact"
+          href={launched ? getShopifyCartUrl(selectedColorId, 1) : "#contact"}
           className="btn-primary shrink-0 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-background shadow-md transition-transform active:scale-95 flex items-center gap-1.5"
         >
-          <span>Join the waitlist</span>
+          <span>{launched ? "Buy now" : "Join the waitlist"}</span>
           <ArrowRight className="size-3.5" />
         </a>
       </div>
