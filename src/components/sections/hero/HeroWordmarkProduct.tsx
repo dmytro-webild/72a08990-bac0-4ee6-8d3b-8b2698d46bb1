@@ -4,9 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
-import MoreProductPhoto from "@/components/kit/MoreProductPhoto";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -15,7 +13,7 @@ function FitLine({ text, className, children }: { text: string; className: strin
   const row = useRef<HTMLDivElement>(null);
   useFitWidth(box, row, text);
   return (
-    <div ref={box} aria-hidden="true" className={cn("mx-auto w-[82%] text-center lg:w-1/2", className)}>
+    <div ref={box} aria-hidden="true" className={cn("mx-auto w-[85%] text-center lg:w-1/2", className)}>
       <div ref={row} className="inline-flex gap-x-[0.2em] whitespace-nowrap">
         {children}
       </div>
@@ -34,10 +32,8 @@ type HeroWordmarkProductProps = {
   items?: Stat[];
   marquee?: string;
   introDelay?: number;
-  model?: ModelChapter;
-  media?: "model" | "image";
-  productImageSrc?: string;
-  productImageAlt?: string;
+  videoSrc?: string;
+  videoPoster?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -60,7 +56,7 @@ const CurvedMarquee = ({ text }: { text: string }) => {
   const repeats = unit > 0 ? Math.ceil(2400 / unit) + 2 : 12;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none relative mt-[clamp(2.5rem,8vw,4rem)] w-full lg:mt-0">
+    <div aria-hidden="true" className="pointer-events-none relative mt-[clamp(2.5rem,6vw,4rem)] w-full">
       <svg viewBox="0 0 1440 442" fill="none" className="block w-full overflow-visible">
         <path d={`${BAND}V442H-71Z`} fill="var(--background)" />
         <path id={`${id}-band`} d={BAND} stroke="var(--tint-2)" strokeWidth="160" />
@@ -90,10 +86,8 @@ const HeroWordmarkProduct = ({
   ],
   marquee = "GET WRAPPED IN SOFTNESS",
   introDelay = 0,
-  model,
-  media = "model",
-  productImageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
-  productImageAlt = "Get Wrapped Cloud Bubble Plush Throw in Camel",
+  videoSrc = "https://cdn.shopify.com/videos/c/vp/aa607935e4544e05995e07dce216aef5/aa607935e4544e05995e07dce216aef5.HD-720p-1.6Mbps-105487178.mp4",
+  videoPoster = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png",
   ariaLabel,
   className,
 }: HeroWordmarkProductProps) => {
@@ -107,6 +101,7 @@ const HeroWordmarkProduct = ({
   const brandBox = useRef<HTMLDivElement>(null);
   const brandRow = useRef<HTMLDivElement>(null);
   useFitWidth(brandBox, brandRow, brand);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [first = "", ...rest] = title.trim().split(/\s+/);
   const lines = [[first], rest].filter((line) => line.length && line[0]);
   let wordIndex = 0;
@@ -122,72 +117,129 @@ const HeroWordmarkProduct = ({
     };
   }, [go, introDelay]);
 
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.8;
+    }
+  }, []);
+
   return (
     <section
-      {...modelChapter(media === "model" ? model : undefined)}
       aria-label={ariaLabel ?? brand}
       className={cn(
-        "relative flex min-h-svh flex-col overflow-hidden bg-card pt-[clamp(7.5rem,30vw,9.5rem)] text-card-foreground [--orbit:min(88vw,56svh)] lg:min-h-[max(100svh,44rem)] lg:pt-[clamp(4.5rem,5.2vw,5rem)] lg:[--orbit:clamp(24rem,min(44vw,100svh-32rem),40rem)]",
+        "relative flex min-h-svh flex-col justify-between overflow-hidden pt-[clamp(6.5rem,16vw,8.5rem)] text-foreground lg:min-h-[max(100svh,44rem)]",
         className,
       )}
     >
-      <motion.div style={{ y: drift }} className="relative z-10 flex flex-col items-center gap-[clamp(1.5rem,2.1vw,1.875rem)] will-change-transform">
-        <p className="sr-only">{brand}</p>
-        <div
-          ref={brandBox}
-          data-hero-wordmark
-          aria-hidden="true"
-          className="mx-auto w-[calc(var(--container)*0.7)] whitespace-nowrap lg:w-[calc(var(--container)/2)] text-center font-[family-name:var(--font-heading)] text-[length:10rem] font-semibold leading-[0.8] tracking-[-0.03em] text-card-foreground"
+      {/* Full-screen Background Video & Fallback Poster Image */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <img
+          src={videoPoster}
+          alt="Close-up hand pressing Cloud Bubble plush texture fallback"
+          className="absolute inset-0 size-full object-cover"
+        />
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={videoPoster}
+          onCanPlay={(e) => {
+            e.currentTarget.playbackRate = 0.8;
+          }}
+          onLoadedMetadata={(e) => {
+            e.currentTarget.playbackRate = 0.8;
+          }}
+          className="absolute inset-0 size-full object-cover"
         >
-          <div ref={brandRow} className="inline-flex">
-            {letters.map((char, i) => (
-              <div key={i} className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                <div className="whitespace-pre">{char}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        {primaryButton && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={show({ opacity: 1, y: 0 })}
-            transition={{ duration: slow, ease, delay: 0.05 }}
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      </div>
+
+      {/* Soft dark-to-transparent overlay (rgba(30,19,14,0.45) at bottom fading to 0.15 at top) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background: "linear-gradient(to top, rgba(30,19,14,0.45) 0%, rgba(30,19,14,0.15) 100%)",
+        }}
+      />
+
+      <div className="relative z-10 flex flex-1 flex-col justify-between items-center w-full">
+        <motion.div
+          style={{ y: drift }}
+          className="flex flex-col items-center text-center w-[var(--container)] mx-auto gap-[clamp(1rem,2vw,1.75rem)] will-change-transform"
+        >
+          <p className="sr-only">{brand}</p>
+          <div
+            ref={brandBox}
+            data-hero-wordmark
+            aria-hidden="true"
+            className="mx-auto w-[calc(var(--container)*0.85)] whitespace-nowrap lg:w-[calc(var(--container)*0.55)] text-center font-[family-name:var(--font-heading)] text-[length:10rem] font-semibold leading-[0.8] tracking-[-0.03em] text-foreground drop-shadow-lg"
           >
-            <MoreArrowPill text={primaryButton.text} href={primaryButton.href} />
-          </motion.div>
-        )}
-      </motion.div>
-
-      <div className="relative mx-auto mt-[clamp(1.5rem,2.1vw,1.875rem)] flex w-[var(--container)] flex-1 flex-col items-center lg:grid lg:grid-cols-12 lg:items-center lg:gap-[var(--gap)] lg:pb-[clamp(1.5rem,3svh,2.5rem)]">
-        <div className="relative flex w-full flex-col items-center gap-[clamp(1.5rem,5vw,2rem)] lg:col-span-7 lg:gap-0">
-          <div className="relative size-[var(--orbit)] shrink-0">
-            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="pointer-events-none absolute inset-0 size-full overflow-visible text-secondary">
-              <motion.circle
-                cx="50"
-                cy="50"
-                r="49"
-                stroke="currentColor"
-                vectorEffect="non-scaling-stroke"
-                transform="rotate(150 50 50)"
-                style={{ strokeWidth: "clamp(14px, 1.7vw, 24px)" }}
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={show({ pathLength: 1 })}
-                transition={{ duration: 1.6, ease, delay: 0.1 }}
-              />
-            </svg>
-
-            <div
-              data-model-anchor={media === "model" ? "" : undefined}
-              aria-hidden={media === "model" || undefined}
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(var(--orbit)*0.78)] w-[calc(var(--orbit)*0.56)] -translate-x-1/2 -translate-y-1/2 lg:top-[72%] lg:h-[calc(var(--orbit)*1.02)] lg:w-[calc(var(--orbit)*0.7)]"
-            >
-              {media === "image" && <MoreProductPhoto imageSrc={productImageSrc} imageAlt={productImageAlt} />}
+            <div ref={brandRow} className="inline-flex">
+              {letters.map((char, i) => (
+                <div key={i} className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                  <div className="whitespace-pre">{char}</div>
+                </div>
+              ))}
             </div>
-
           </div>
 
-          {items.length > 0 && (
-            <ul className="relative z-20 flex flex-row items-start justify-center gap-[16px] sm:gap-[24px] w-full -mt-6 sm:-mt-10 lg:-mt-14 pb-2">
+          {title && (
+            <h1
+              aria-label={title}
+              className="w-full font-[family-name:var(--font-heading)] text-[length:clamp(3.5rem,10vw,5.5rem)] font-semibold uppercase leading-[0.85] tracking-[-0.03em] text-foreground drop-shadow-md"
+            >
+              {lines.map((words, l) => (
+                <FitLine key={l} text={words.join(" ")} className={l === 0 ? "text-secondary" : "mt-[clamp(0.4rem,0.8vw,0.75rem)] leading-none tracking-[0.02em] text-foreground"}>
+                  {words.map((word, w) => {
+                    const index = wordIndex++;
+                    return (
+                      <div key={w} className="overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.15em] -mb-[0.15em]">
+                        <motion.div
+                          initial={reduce ? false : { y: "110%" }}
+                          animate={show({ y: "0%" })}
+                          transition={{ duration: slow, ease, delay: 0.2 + index * 0.045 }}
+                          className="whitespace-nowrap"
+                        >
+                          {word}
+                        </motion.div>
+                      </div>
+                    );
+                  })}
+                </FitLine>
+              ))}
+            </h1>
+          )}
+
+          {description && (
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={show({ opacity: 1, y: 0 })}
+              transition={{ duration: slow, ease, delay: 0.45 }}
+              className="max-w-[26rem] text-balance text-[length:clamp(1.125rem,1.8vw,1.5rem)] leading-[1.1] tracking-[-0.02em] text-foreground/95 drop-shadow-sm font-sans"
+            >
+              {description}
+            </motion.p>
+          )}
+
+          {primaryButton && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={show({ opacity: 1, y: 0 })}
+              transition={{ duration: slow, ease, delay: 0.05 }}
+              className="mt-1"
+            >
+              <MoreArrowPill text={primaryButton.text} href={primaryButton.href} />
+            </motion.div>
+          )}
+        </motion.div>
+
+        {items.length > 0 && (
+          <div className="relative z-20 mx-auto w-[var(--container)] mt-[clamp(2.5rem,5vw,4rem)] mb-[clamp(1.5rem,3vw,2.5rem)]">
+            <ul className="flex flex-row items-start justify-center gap-[16px] sm:gap-[24px] w-full">
               {items.map((item, i) => {
                 const isCenter = i === 1 || (items.length !== 3 && i === Math.floor(items.length / 2));
                 const rawValue = item.value;
@@ -206,7 +258,7 @@ const HeroWordmarkProduct = ({
                       }}
                       style={{ borderRadius: "50%" }}
                       className={cn(
-                        "flex flex-col items-center justify-center text-center select-none overflow-hidden rounded-full bg-background text-foreground border border-border/60 shadow-xl",
+                        "flex flex-col items-center justify-center text-center select-none overflow-hidden rounded-full bg-background/90 backdrop-blur-md text-foreground border border-border/60 shadow-2xl",
                         isCenter
                           ? "w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] p-[12px] sm:p-[20px]"
                           : "w-[104px] h-[104px] sm:w-[140px] sm:h-[140px] p-[8px] sm:p-[20px] -mt-[28px]"
@@ -241,48 +293,11 @@ const HeroWordmarkProduct = ({
                 );
               })}
             </ul>
-          )}
-        </div>
+          </div>
+        )}
 
-        <div className="relative z-10 mt-[clamp(2.5rem,10vw,4rem)] flex w-full flex-col items-center gap-[1.875rem] text-center lg:col-span-5 lg:mt-0">
-          <h1
-            aria-label={title}
-            className="w-full font-[family-name:var(--font-heading)] text-[length:clamp(5rem,26vw,7rem)] font-semibold uppercase leading-[0.84] tracking-[-0.03em] lg:text-[length:clamp(4rem,min(7.8vw,11svh),7rem)]"
-          >
-            {lines.map((words, l) => (
-              <FitLine key={l} text={words.join(" ")} className={l === 0 ? "text-secondary" : "mt-[clamp(0.875rem,1.4vw,1.25rem)] leading-none tracking-[0.02em] text-card-foreground"}>
-                {words.map((word, w) => {
-                  const index = wordIndex++;
-                  return (
-                    <div key={w} className="overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.15em] -mb-[0.15em]">
-                      <motion.div
-                        initial={reduce ? false : { y: "110%" }}
-                        animate={show({ y: "0%" })}
-                        transition={{ duration: slow, ease, delay: 0.2 + index * 0.045 }}
-                        className="whitespace-nowrap"
-                      >
-                        {word}
-                      </motion.div>
-                    </div>
-                  );
-                })}
-              </FitLine>
-            ))}
-          </h1>
-          {description && (
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={show({ opacity: 1, y: 0 })}
-              transition={{ duration: slow, ease, delay: 0.45 }}
-              className="max-w-[23rem] text-balance text-[length:1.875rem] leading-[0.92] tracking-[-0.03em] text-card-foreground"
-            >
-              {description}
-            </motion.p>
-          )}
-        </div>
+        {marquee && <CurvedMarquee text={marquee} />}
       </div>
-
-      {marquee && <CurvedMarquee text={marquee} />}
     </section>
   );
 };
