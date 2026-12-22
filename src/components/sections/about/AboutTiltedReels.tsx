@@ -44,7 +44,7 @@ const AboutTiltedReels = ({
   reels = [
     { imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-knitted-caps_23-2148923311.jpg", imageAlt: "Woman holding knitted caps" },
     { imageSrc: "https://img.b2bpic.net/free-photo/cheerful-woman-with-mug-bed_23-2147737666.jpg", imageAlt: "Cheerful woman with mug on bed" },
-    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png", imageAlt: "Camel Cloud Bubble throw on chair" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=1", imageAlt: "Camel Cloud Bubble throw on chair" },
   ],
   primaryButton = { text: "Shop Collection", href: "#product" },
   model,

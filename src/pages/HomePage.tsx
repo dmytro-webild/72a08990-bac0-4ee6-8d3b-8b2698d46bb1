@@ -134,7 +134,7 @@ export default function HomePage() {
               imageAlt: "Hand holding cookie on book near hot drink in plaid",
             },
             {
-              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=2",
               imageAlt: "Camel Cloud Bubble throw on chair",
             },
           ]}
