@@ -9,7 +9,14 @@ import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea"; placeholder?: string };
+type Field = {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "tel" | "textarea";
+  placeholder?: string;
+  defaultValue?: string;
+  required?: boolean;
+};
 
 type ContactPanelFormProps = {
   title?: string;
@@ -27,16 +34,16 @@ type ContactPanelFormProps = {
 
 const ContactPanelForm = ({
   title = "Join the Waitlist",
-  accent = "Doors open December 29 - get first dibs.",
+  accent = "Doors open December 29 · Join the waitlist for first dibs",
   fields = [
     { name: "name", label: "Full Name", placeholder: "Enter your full name" },
-    { name: "email", label: "Email Address", type: "email", placeholder: "" },
-    { name: "message", label: "Message or Color Preference", type: "textarea", placeholder: "Let us know your favorite color or question" },
+    { name: "email", label: "Email Address", type: "email", placeholder: "you@email.com", required: true },
+    { name: "message", label: "Message or Color Preference", type: "textarea", placeholder: "Let us know your favorite color or question", defaultValue: "Color: Camel" },
   ],
   button = { text: "Get First Dibs", href: "#" },
-  successText = "You're on the waitlist! We'll notify you on Dec 29.",
+  successText = "You're on the list! We'll email you when doors open December 29.",
   sendingText = "Reserving your spot...",
-  errorText = "Could not join waitlist, please try again",
+  errorText = "Could not join waitlist, please check your information and try again",
   model,
   media = "model",
   ariaLabel,
@@ -47,12 +54,30 @@ const ContactPanelForm = ({
   const { ease, base, slow } = useKitMotion();
   const form = useSiteForm();
 
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formEl = e.currentTarget;
+    const emailInput = formEl.querySelector<HTMLInputElement>('input[type="email"]');
+    if (emailInput) {
+      const val = emailInput.value.trim();
+      const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      if (!isValidEmail) {
+        emailInput.setCustomValidity("Please enter a valid email address.");
+        emailInput.reportValidity();
+        return;
+      } else {
+        emailInput.setCustomValidity("");
+      }
+    }
+    form.onSubmit(e);
+  };
+
   return (
     <section aria-label={ariaLabel ?? `${title} ${accent}`.trim()} {...modelChapter(isModel ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className={cn("mx-auto grid w-[var(--container)] items-stretch gap-[var(--gap)]", isModel && "lg:grid-cols-2")}>
         <div className={cn("flex flex-col gap-[clamp(1.5rem,3vw,3rem)] lg:py-[clamp(1rem,3vw,2.5rem)]", !isModel && "lg:grid lg:grid-cols-2 lg:items-start lg:gap-[var(--gap)] lg:py-0")}>
           <MoreTwoTone title={title} accent={accent} className="max-w-[12em]" />
-          <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)]">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)]">
             {form.honeypot}
             {fields.map((field, index) => (
               <motion.label
@@ -67,6 +92,7 @@ const ContactPanelForm = ({
                 {field.type === "textarea" ? (
                   <textarea
                     name={field.name}
+                    defaultValue={field.defaultValue}
                     placeholder={field.placeholder}
                     rows={5}
                     className="min-h-[9rem] w-full resize-none rounded-[1.5rem] bg-secondary px-[1.25rem] py-[1rem] text-[length:var(--text-body)] leading-[1.3] text-secondary-foreground outline-none transition-shadow placeholder:text-secondary-foreground/70 focus-visible:ring-2 focus-visible:ring-ring"
@@ -75,12 +101,28 @@ const ContactPanelForm = ({
                   <input
                     name={field.name}
                     type={field.type ?? "text"}
+                    required={field.type === "email" || field.required}
+                    defaultValue={field.defaultValue}
                     placeholder={field.placeholder}
+                    onInput={(e) => (e.currentTarget as HTMLInputElement).setCustomValidity("")}
                     className="h-[clamp(3rem,2.6rem+1.2vw,3.5rem)] w-full rounded-full bg-secondary px-[1.25rem] text-[length:var(--text-body)] text-secondary-foreground outline-none transition-shadow placeholder:text-secondary-foreground/70 focus-visible:ring-2 focus-visible:ring-ring"
                   />
                 )}
               </motion.label>
             ))}
+
+            {form.sent && (
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-[1.25rem] bg-accent/15 border border-accent/40 p-4 text-center font-medium text-sm text-foreground">
+                {successText}
+              </motion.div>
+            )}
+
+            {form.failed && (
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-[1.25rem] bg-destructive/15 border border-destructive/40 p-4 text-center font-medium text-sm text-destructive">
+                {form.error || errorText}
+              </motion.div>
+            )}
+
             {button && (
               <motion.div
                 initial={reduce ? false : { y: 24, opacity: 0 }}
@@ -89,7 +131,7 @@ const ContactPanelForm = ({
                 transition={{ duration: slow * 0.7, ease, delay: fields.length * 0.05 }}
                 className="pt-[0.5rem]"
               >
-                <MoreArrowPill text={form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text} type="submit" />
+                <MoreArrowPill text={form.sending ? sendingText : form.sent ? "You're on the list!" : button.text} type="submit" />
               </motion.div>
             )}
           </form>
