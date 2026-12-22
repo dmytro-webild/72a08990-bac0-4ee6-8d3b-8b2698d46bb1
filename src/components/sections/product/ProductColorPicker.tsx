@@ -24,7 +24,7 @@ const COLORS: ColorOption[] = [
     id: "camel",
     name: "Camel",
     hex: "#CDAE8A",
-    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
+    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=2",
     imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Camel draped over a chair",
   },
   {
@@ -39,14 +39,14 @@ const COLORS: ColorOption[] = [
     id: "blush",
     name: "Blush",
     hex: "#E8B4B8",
-    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png",
+    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png?_wi=1",
     imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Blush",
   },
   {
     id: "oat",
     name: "Oat",
     hex: "#D8C6B6",
-    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png",
+    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png?_wi=2",
     imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed",
   },
   {
