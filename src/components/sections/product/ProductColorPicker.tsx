@@ -83,6 +83,13 @@ export default function ProductColorPicker({
   const [selectedColor, setSelectedColor] = useState<ColorOption>(COLORS[0]);
   const kit = useKitMotion();
 
+  const updateFormColor = (colorName: string) => {
+    const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (textarea) {
+      textarea.value = `Color: ${colorName}`;
+    }
+  };
+
   return (
     <section id="product" aria-label="Product color picker" className={cn("relative py-[var(--section-space)] text-foreground bg-background", className)}>
       <div className="mx-auto w-[var(--container)]">
@@ -165,7 +172,10 @@ export default function ProductColorPicker({
                     <button
                       key={color.id}
                       type="button"
-                      onClick={() => setSelectedColor(color)}
+                      onClick={() => {
+                        setSelectedColor(color);
+                        updateFormColor(color.name);
+                      }}
                       aria-label={`Select ${color.name} color`}
                       className={cn(
                         "group relative flex flex-col items-center gap-1.5 p-1 rounded-xl transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -215,14 +225,17 @@ export default function ProductColorPicker({
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <ShieldCheck className="size-4 text-accent shrink-0" />
-                <span><strong className="text-foreground">Doors Open December 29</strong> - Order today</span>
+                <span><strong className="text-foreground">Doors open December 29</strong> · Join the waitlist for first dibs</span>
               </div>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
-              <MoreArrowPill text={`Buy Now — ${price}`} href="https://getwrapped-store.myshopify.com" />
-              <MoreArrowPill text="Join Waitlist" href="#contact" tone="light" />
+              <MoreArrowPill
+                text={`Join the Waitlist — ${price} at launch`}
+                href="#contact"
+                onClick={() => updateFormColor(selectedColor.name)}
+              />
             </div>
           </div>
         </div>

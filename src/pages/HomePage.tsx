@@ -122,7 +122,7 @@ export default function HomePage() {
         <ContactPanelForm
           media="image"
           title="Join the Waitlist"
-          accent="Doors open December 29 - get first dibs."
+          accent="Doors open December 29 · Join the waitlist for first dibs"
           fields={[
             {
               name: "name",
@@ -133,22 +133,23 @@ export default function HomePage() {
               name: "email",
               label: "Email Address",
               type: "email",
-              placeholder: "hello@wrapped.com",
+              placeholder: "you@email.com",
             },
             {
               name: "message",
               label: "Message or Color Preference",
               type: "textarea",
               placeholder: "Let us know your favorite color or question",
+              defaultValue: "Color: Camel",
             },
           ]}
           button={{
             text: "Get First Dibs",
             href: "#",
           }}
-          successText="You're on the waitlist! We'll notify you on Dec 29."
+          successText="You're on the list! We'll email you when doors open December 29."
           sendingText="Reserving your spot..."
-          errorText="Could not join waitlist, please try again"
+          errorText="Could not join waitlist, please check your information and try again"
         />
       </div>
     </>

@@ -63,7 +63,7 @@ export default function ValentineGifting({
               <div className="flex items-start gap-3 p-3.5 rounded-[var(--radius-card)] bg-card border border-border/40">
                 <Gift className="size-5 text-accent shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-foreground">Doors Open December 29</h4>
+                  <h4 className="text-sm font-semibold text-foreground">Doors open December 29 · Join the waitlist for first dibs</h4>
                   <p className="text-xs text-muted-foreground">Get first dibs on Blush, Ivory, Oat, Camel, Grey, and Coral.</p>
                 </div>
               </div>

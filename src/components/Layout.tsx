@@ -54,7 +54,7 @@ export default function Layout() {
           title="Cloud Softness Designed to Share"
           button={{
             text: "Shop Collection",
-            href: "https://getwrapped-store.myshopify.com"
+            href: "#product"
           }}
           brand="Get Wrapped"
           brandAccent="Cloud Bubble Throw"

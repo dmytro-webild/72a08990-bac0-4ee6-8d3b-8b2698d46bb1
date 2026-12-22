@@ -9,9 +9,10 @@ type MoreArrowPillProps = {
   tone?: "primary" | "light";
   className?: string;
   type?: "submit";
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
 };
 
-const MoreArrowPill = ({ text, href = "#", tone = "primary", className, type }: MoreArrowPillProps) => {
+const MoreArrowPill = ({ text, href = "#", tone = "primary", className, type, onClick }: MoreArrowPillProps) => {
   const Tag = type ? "button" : "a";
   const fill = tone === "primary" ? "bg-primary text-primary-foreground" : "bg-background text-foreground";
   const arrow = (
@@ -22,6 +23,7 @@ const MoreArrowPill = ({ text, href = "#", tone = "primary", className, type }: 
   return (
     <Tag
       {...(type ? { type } : { href })}
+      onClick={onClick}
       className={cn("group inline-flex h-[clamp(2.5rem,2.2rem+1vw,3rem)] shrink-0 items-center outline-none [--b:clamp(2.5rem,2.2rem+1vw,3rem)]", className)}
     >
       <div aria-hidden="true" className="flex h-full w-[var(--b)] shrink-0 items-center justify-center transition-[width] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:w-0 group-focus-visible:w-0">
