@@ -1,8 +1,8 @@
 import HeroWordmarkProduct from "@/components/sections/hero/HeroWordmarkProduct";
+import ProductColorPicker from "@/components/sections/product/ProductColorPicker";
+import TextureCloseUp from "@/components/sections/texture/TextureCloseUp";
+import ValentineGifting from "@/components/sections/gifting/ValentineGifting";
 import AboutTiltedReels from "@/components/sections/about/AboutTiltedReels";
-import ProductCompareTable from "@/components/sections/product/ProductCompareTable";
-import TestimonialPhotoRail from "@/components/sections/testimonial/TestimonialPhotoRail";
-import GalleryTiltedFrames from "@/components/sections/gallery/GalleryTiltedFrames";
 import FaqCircleRows from "@/components/sections/faq/FaqCircleRows";
 import ContactPanelForm from "@/components/sections/contact/ContactPanelForm";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -13,18 +13,16 @@ import ArtisanalBlanket from "@/components/models/ArtisanalBlanket";
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
-
-      />
+      <ScrollToneBackdrop />
 
       <ModelStage
-        model={<ArtisanalBlanket color="#C8A882" />}
+        model={<ArtisanalBlanket color="#CDAE8A" />}
         finishes={{
           "Soft performance microfiber material": {
-            color: "#C8A882",
+            color: "#CDAE8A",
             metalness: 0.0,
-            roughness: 0.9
-          }
+            roughness: 1.0,
+          },
         }}
         scale={1.1}
       />
@@ -39,30 +37,30 @@ export default function HomePage() {
           media="model"
           brand="Get Wrapped"
           title="PURE LUXURY COMFORT"
-          description="Discover our collection of premium, artisanal blankets designed to redefine your relaxation experience."
+          description="100% polyester premium microfiber throw with signature puffy cloud bubbles. 150 x 200 cm of pure durable softness."
           primaryButton={{
-            text: "Shop Blankets",
-            href: "https://getwrapped-store.myshopify.com"
+            text: "Shop Collection",
+            href: "#product",
           }}
           items={[
             {
               value: "100",
               unit: "%",
-              title: "premium microfiber"
+              title: "premium microfiber",
             },
             {
-              value: "450",
-              unit: "gsm",
-              title: "warm weave"
+              value: "150x200",
+              unit: "cm",
+              title: "big enough to share",
             },
             {
               value: "100",
               unit: "%",
-              title: "durable softness"
-            }
+              title: "durable softness",
+            },
           ]}
           introDelay={1.6}
-          marquee="ARTISANAL COMFORT"
+          marquee="PURE CLOUD SOFTNESS"
           model={[
             {
               at: 0,
@@ -71,8 +69,8 @@ export default function HomePage() {
               rx: 8,
               scale: 1,
               sm: {
-                scale: 0.85
-              }
+                scale: 0.85,
+              },
             },
             {
               at: 0.6,
@@ -83,41 +81,66 @@ export default function HomePage() {
               scale: 0.75,
               sm: {
                 free: 0,
-                scale: 0.85
-              }
-            }
+                scale: 0.85,
+              },
+            },
           ]}
+        />
+      </div>
+
+      <div id="product" data-webild-section="ProductColorPicker" data-webild-section-id="ProductColorPicker-1" data-section="product">
+        <ProductColorPicker
+          title="Cloud Bubble Plush Throw"
+          accent="Six Signature Shades."
+          subtitle="100% polyester premium microfiber designed with signature puffy cloud bubbles. $44.99 per throw."
+          price="$44.99"
+        />
+      </div>
+
+      <div id="texture" data-webild-section="TextureCloseUp" data-webild-section-id="TextureCloseUp-1" data-section="texture">
+        <TextureCloseUp
+          title="Tactile Cloud Softness"
+          accent="Feel the Difference."
+          description="Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and pill-free."
+          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png"
+          imageAlt="Hand feeling the plush Cloud Bubble texture of Get Wrapped blanket"
+        />
+      </div>
+
+      <div id="gift" data-webild-section="ValentineGifting" data-webild-section-id="ValentineGifting-1" data-section="gift">
+        <ValentineGifting
+          title="The Ultimate Valentine's Gift"
+          accent="Wrapped in Softness."
+          description="Give the gift of cozy warmth with our Cloud Bubble Plush Throw in romantic Blush or any of our six signature shades. Order by January 20 for delivery by February 14."
+          imageSrc="https://img.b2bpic.net/free-photo/close-up-beautiful-couple-kissing-bed_23-2148406082.jpg"
+          imageAlt="Get Wrapped Blush Cloud Bubble Plush Blanket as Valentine's gift"
         />
       </div>
 
       <div id="about" data-webild-section="AboutTiltedReels" data-webild-section-id="AboutTiltedReels-1" data-section="about">
         <AboutTiltedReels
           media="model"
-          title="Get Wrapped in Excellence"
-          accent="Heritage Weaving."
-          statement="We blend traditional weaving with contemporary luxury to craft the softest, most durable blankets."
-          description="Every blanket combines 100% premium performance microfiber with high-density plush weaving to create ultra-soft, long-lasting comfort tailored for every season."
+          title="Our Story"
+          accent="Started in Wisconsin."
+          statement="Two friends from a small town in Wisconsin who love giving gifts started Get Wrapped."
+          description="We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort."
           reels={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-suffering-from-anxiety_23-2150859356.jpg",
-              imageAlt: "Close up on person suffering from anxiety"
+              imageSrc: "https://img.b2bpic.net/free-photo/stack-cozy-knitted-sweaters-wooden-background_169016-51567.jpg",
+              imageAlt: "Stack of cozy knitted sweaters on wooden background",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-young-woman-knitting-couch_23-2149310965.jpg",
-              imageAlt: "Full shot young woman knitting on couch"
+              imageSrc: "https://img.b2bpic.net/free-photo/hand-holding-cookie-book-near-hot-drink-plaid_23-2147887697.jpg",
+              imageAlt: "Hand holding cookie on book near hot drink in plaid",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-female-model-couch-with-cup-coffee-blue-blanket-looking-camera-then-going-back-her-thoughts_633478-743.jpg",
-              imageAlt: "Beautiful female model on a couch with a cup of coffee under a blue blanket looking at the camera and then going back to her thoughts"
-            }
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
+              imageAlt: "Camel Cloud Bubble throw on chair",
+            },
           ]}
           primaryButton={{
-            text: "Shop Blankets",
-            href: "#product"
-          }}
-          reviews={{
-            text: "1,420 Reviews",
-            href: "#testimonial"
+            text: "Shop Collection",
+            href: "#product",
           }}
           model={{
             rz: 6,
@@ -126,155 +149,10 @@ export default function HomePage() {
             y: -0.35,
             sm: {
               y: 0,
-              scale: 0.85
-            }
+              scale: 0.85,
+            },
           }}
-          productImageAlt="Artisanal luxury blanket folded on a minimal wooden surface"
-        />
-      </div>
-
-      <div id="product" data-webild-section="ProductCompareTable" data-webild-section-id="ProductCompareTable-1" data-section="product">
-        <ProductCompareTable
-          media="model"
-          productImageSrc="https://img.b2bpic.net/free-photo/cup-hot-coffee-couch_181624-22168.jpg"
-          productImageAlt="Cup of hot coffee on the couch"
-          title="Designed for Moments"
-          accent="Pure Artisan Quality"
-          benefitsLabel="Features"
-          name="Get Wrapped"
-          otherLabel="Mass Blankets"
-          items={[
-            {
-              title: "100% Premium Performance Microfiber",
-              ours: true,
-              other: false
-            },
-            {
-              title: "Hand-Loomed Artisan Weave",
-              ours: true,
-              other: false
-            },
-            {
-              title: "Hypoallergenic Softness",
-              ours: true,
-              other: false
-            },
-            {
-              title: "Breathable Thermal Balance",
-              ours: true,
-              other: false
-            },
-            {
-              title: "Reinforced Hand-Stitched Edges",
-              ours: true,
-              other: false
-            },
-            {
-              title: "Wrinkle & Pill Resistant Weave",
-              ours: true,
-              other: false
-            }
-          ]}
-          model={{
-            ry: 20,
-            rz: 0,
-            scale: 0.5,
-            sm: {
-              scale: 0.78
-            }
-          }}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="TestimonialPhotoRail" data-webild-section-id="TestimonialPhotoRail-1" data-section="testimonial">
-        <TestimonialPhotoRail
-          media="image"
-          title="Loved by thousands"
-          label="Real customer reviews"
-          imageSrc="https://img.b2bpic.net/free-photo/golden-twisted-fabric-with-shallow-depth-field_1217-2607.jpg"
-          items={[
-            {
-              title: "Incredible texture",
-              quote: "The texture is just incredible. My clients love these blankets in every room.",
-              name: "James Carter",
-              badge: "Verified"
-            },
-            {
-              title: "Go-to travel blanket",
-              quote: "My go-to blanket for all my trips now. Lightweight, exceptionally warm, and easy to pack.",
-              name: "Megan Walsh",
-              badge: "Verified"
-            },
-            {
-              title: "Soft and durable",
-              quote: "Extremely soft on my kids' skin and incredibly durable after multiple gentle washes.",
-              name: "Caleb Turner",
-              badge: "Verified"
-            },
-            {
-              title: "Minimalist luxury",
-              quote: "Beautiful minimalist design that fits perfectly in my home studio decor.",
-              name: "Jessica Morales",
-              badge: "Verified"
-            },
-            {
-              title: "Unparalleled quality",
-              quote: "The artisanal craftsmanship here is truly unparalleled. Pure comfort every evening.",
-              name: "Andre Murphy",
-              badge: "Verified"
-            }
-          ]}
-          model={{
-            rx: 25,
-            ry: 520,
-            rz: 0,
-            scale: 0.75,
-            sm: {
-              scale: 0.85
-            }
-          }}
-        />
-      </div>
-
-      <div id="gallery" data-webild-section="GalleryTiltedFrames" data-webild-section-id="GalleryTiltedFrames-1" data-section="gallery">
-        <GalleryTiltedFrames
-          media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/still-life-with-cozy-variety-yarn-knitting_169016-6298.jpg"
-          productImageAlt="Still life with a cozy variety of yarn for knitting."
-          title="Our Network"
-          accent="Luxury spaces."
-          items={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/luxury-hotel-suite-with-modern-elegant-design-generative-ai_188544-32676.jpg",
-              imageAlt: "Luxury hotel suite with modern elegant design generative AI",
-              title: "Luxe Living"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/white-wool-sweater_1122-407.jpg",
-              imageAlt: "close up of white woven fabric",
-              title: "Urban Retreat"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/decoration-livingroom-interior_74190-1624.jpg",
-              imageAlt: "Decoration in livingroom interior",
-              title: "Modern Haven"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/lit-candle-sits-chair-dark-room-with-blanket-it_188544-26981.jpg",
-              imageAlt: "cozy armchair with a blanket",
-              title: "Cozy Collective"
-            }
-          ]}
-          model={{
-            rz: 8,
-            ry: 410,
-            scale: 0.72,
-            y: -0.4,
-            sm: {
-              y: 0,
-              scale: 0.85
-            }
-          }}
+          productImageAlt="Cloud Bubble Plush Throw"
         />
       </div>
 
@@ -283,40 +161,14 @@ export default function HomePage() {
           media="image"
           title="Common Questions"
           accent="Everything to know."
-          items={[
-            {
-              title: "What materials do you use?",
-              description: "We use 100% premium performance microfiber—an ultra-soft, high-density polyester weave engineered for luxurious plush comfort and long-lasting durability."
-            },
-            {
-              title: "Are the blankets machine washable?",
-              description: "Yes. Machine wash on a gentle cold cycle with mild detergent and tumble dry on low heat for easy care and lasting softness."
-            },
-            {
-              title: "Where are your blankets woven?",
-              description: "Each piece is woven by master artisans using traditional loom techniques and contemporary finishing for long-lasting tactile warmth."
-            },
-            {
-              title: "What sizes do you offer?",
-              description: "Our collections feature standard throw sizes and expansive king bed dimensions tailored for effortless layering in any living space."
-            },
-            {
-              title: "How do I care for performance microfiber?",
-              description: "Wash on a cold gentle cycle and tumble dry on low. Premium performance microfiber is shrink-resistant, wrinkle-free, and retains its softness wash after wash."
-            },
-            {
-              title: "What is your shipping policy?",
-              description: "We offer quick tracked shipping on all domestic orders and accept returns within 30 days of delivery in original condition."
-            }
-          ]}
           model={{
             rz: 10,
             ry: 700,
             rx: -6,
             scale: 0.56,
             sm: {
-              scale: 0.62
-            }
+              scale: 0.62,
+            },
           }}
         />
       </div>
@@ -325,41 +177,41 @@ export default function HomePage() {
         <ContactPanelForm
           media="image"
           title="Join the Waitlist"
-          accent="Be first for new drops."
+          accent="Doors open December 29 - get first dibs."
           fields={[
             {
               name: "name",
               label: "Full Name",
-              placeholder: "Enter your full name"
+              placeholder: "Enter your full name",
             },
             {
               name: "email",
               label: "Email Address",
               type: "email",
-              placeholder: "hello@wrapped.com"
+              placeholder: "hello@wrapped.com",
             },
             {
               name: "message",
-              label: "Message",
+              label: "Message or Color Preference",
               type: "textarea",
-              placeholder: "Inquire about custom weaves or orders"
-            }
+              placeholder: "Let us know your favorite color or question",
+            },
           ]}
           button={{
-            text: "Send Inquiry",
-            href: "#"
+            text: "Get First Dibs",
+            href: "#",
           }}
           model={{
             rz: -6,
             ry: 760,
             scale: 0.9,
             sm: {
-              scale: 0.85
-            }
+              scale: 0.85,
+            },
           }}
-          successText="Message sent successfully"
-          sendingText="Sending inquiry..."
-          errorText="Could not send, try again"
+          successText="You're on the waitlist! We'll notify you on Dec 29."
+          sendingText="Reserving your spot..."
+          errorText="Could not join waitlist, please try again"
         />
       </div>
     </>

@@ -26,17 +26,17 @@ type ContactPanelFormProps = {
 };
 
 const ContactPanelForm = ({
-  title = "Say hello.",
-  accent = "We read every note.",
+  title = "Join the Waitlist",
+  accent = "Doors open December 29 - get first dibs.",
   fields = [
-    { name: "name", label: "Name", placeholder: "Your name" },
-    { name: "email", label: "Email", type: "email", placeholder: "you@email.com" },
-    { name: "message", label: "Message", type: "textarea", placeholder: "Orders, wholesale, or just your favourite flavour" },
+    { name: "name", label: "Full Name", placeholder: "Enter your full name" },
+    { name: "email", label: "Email Address", type: "email", placeholder: "" },
+    { name: "message", label: "Message or Color Preference", type: "textarea", placeholder: "Let us know your favorite color or question" },
   ],
-  button = { text: "Send message", href: "#" },
-  successText = "Sent, thank you",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  button = { text: "Get First Dibs", href: "#" },
+  successText = "You're on the waitlist! We'll notify you on Dec 29.",
+  sendingText = "Reserving your spot...",
+  errorText = "Could not join waitlist, please try again",
   model,
   media = "model",
   ariaLabel,
@@ -51,7 +51,7 @@ const ContactPanelForm = ({
     <section aria-label={ariaLabel ?? `${title} ${accent}`.trim()} {...modelChapter(isModel ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className={cn("mx-auto grid w-[var(--container)] items-stretch gap-[var(--gap)]", isModel && "lg:grid-cols-2")}>
         <div className={cn("flex flex-col gap-[clamp(1.5rem,3vw,3rem)] lg:py-[clamp(1rem,3vw,2.5rem)]", !isModel && "lg:grid lg:grid-cols-2 lg:items-start lg:gap-[var(--gap)] lg:py-0")}>
-          <MoreTwoTone title={title} accent={accent} className="max-w-[10em]" />
+          <MoreTwoTone title={title} accent={accent} className="max-w-[12em]" />
           <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)]">
             {form.honeypot}
             {fields.map((field, index) => (
@@ -96,29 +96,29 @@ const ContactPanelForm = ({
         </div>
 
         {isModel && (
-        <div className="relative -order-1 flex h-[32svh] items-center justify-center overflow-hidden rounded-[var(--radius-card)] lg:order-none lg:h-auto lg:min-h-[clamp(30rem,62svh,42rem)] lg:bg-card">
-          <motion.svg
-            aria-hidden="true"
-            viewBox="0 0 400 400"
-            initial={reduce ? false : "hidden"}
-            whileInView="shown"
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[82%] lg:block w-auto -translate-x-1/2 -translate-y-1/2 rotate-[150deg] overflow-visible text-secondary"
-          >
-            <motion.circle
-              cx="200"
-              cy="200"
-              r="180"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              style={{ strokeWidth: "clamp(18px, 2.2vw, 36px)" }}
-              variants={{ hidden: { pathLength: 0 }, shown: { pathLength: 0.68, transition: { duration: slow * 1.4, ease, delay: base * 0.2 } } }}
-            />
-          </motion.svg>
-          <div data-model-anchor="" aria-hidden="true" className="relative aspect-[4/5] h-[28svh] lg:h-[clamp(20rem,46svh,32rem)]" />
-        </div>
+          <div className="relative -order-1 flex h-[32svh] items-center justify-center overflow-hidden rounded-[var(--radius-card)] lg:order-none lg:h-auto lg:min-h-[clamp(30rem,62svh,42rem)] lg:bg-card">
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 400 400"
+              initial={reduce ? false : "hidden"}
+              whileInView="shown"
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[82%] lg:block w-auto -translate-x-1/2 -translate-y-1/2 rotate-[150deg] overflow-visible text-secondary"
+            >
+              <motion.circle
+                cx="200"
+                cy="200"
+                r="180"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                style={{ strokeWidth: "clamp(18px, 2.2vw, 36px)" }}
+                variants={{ hidden: { pathLength: 0 }, shown: { pathLength: 0.68, transition: { duration: slow * 1.4, ease, delay: base * 0.2 } } }}
+              />
+            </motion.svg>
+            <div data-model-anchor="" aria-hidden="true" className="relative aspect-[4/5] h-[28svh] lg:h-[clamp(20rem,46svh,32rem)]" />
+          </div>
         )}
       </div>
     </section>
