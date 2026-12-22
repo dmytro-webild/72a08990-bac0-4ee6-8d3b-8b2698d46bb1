@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="grain">
       <header data-webild-section="Header">
         <NavbarPillLinks
-          brand="WRAPPED"
+          brand="Get Wrapped"
           navItems={[
             {
               name: "Collection",
@@ -48,16 +48,16 @@ export default function Layout() {
             text: "Shop Collection",
             href: "https://getwrapped-store.myshopify.com"
           }}
-          brand="WRAPPED"
+          brand="Get Wrapped"
           brandAccent="Artisanal Blankets"
-          wordmark="WRAPPED"
+          wordmark="Get Wrapped"
           links={[
             {
               text: "All Blankets",
               href: "#product"
             },
             {
-              text: "About WRAPPED",
+              text: "About Get Wrapped",
               href: "#about"
             },
             {
@@ -86,7 +86,7 @@ export default function Layout() {
               icon: "youtube"
             }
           ]}
-          copyright="© 2026 WRAPPED. All rights reserved."
+          copyright="© 2026 Get Wrapped. All rights reserved."
           credit={{
             text: "Back to top",
             href: "#hero"
