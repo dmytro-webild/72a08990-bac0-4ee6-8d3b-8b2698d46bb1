@@ -22,7 +22,7 @@ export default function ValentineGifting({
   title = "The Ultimate Valentine's Gift",
   accent = "Wrapped in Softness.",
   description = "Give the gift of cozy, cloud-like warmth with our Cloud Bubble Plush Throw in romantic Blush or any signature shade. Order by January 20 for the best chance of delivery by February 14.",
-  imageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png",
+  imageSrc = "https://img.b2bpic.net/free-photo/portrait-beautiful-young-asian-woman-smile-with-red-gift-box-yellow_74190-17388.jpg",
   imageAlt = "Get Wrapped Blush Cloud Bubble Plush Blanket as Valentine's gift",
   className,
 }: ValentineGiftingProps) {
