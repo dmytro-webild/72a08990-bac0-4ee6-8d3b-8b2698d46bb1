@@ -20,7 +20,7 @@ export default function HomePage() {
       <ModelStage
         model={<ArtisanalBlanket color="#dccaad" />}
         finishes={{
-          "Soft knit wool material": {
+          "Soft performance microfiber material": {
             color: "#dccaad",
             metalness: 0.02,
             roughness: 0.82
@@ -48,7 +48,7 @@ export default function HomePage() {
             {
               value: "100",
               unit: "%",
-              title: "pure cotton"
+              title: "premium microfiber"
             },
             {
               value: "450",
@@ -58,7 +58,7 @@ export default function HomePage() {
             {
               value: "100",
               unit: "%",
-              title: "soft wool"
+              title: "durable softness"
             }
           ]}
           introDelay={1.6}
@@ -96,7 +96,7 @@ export default function HomePage() {
           title="Wrapped in Excellence"
           accent="Heritage Weaving."
           statement="We blend traditional weaving with contemporary luxury to craft the softest, most durable blankets."
-          description="Every blanket combines breathable organic cotton and high-density wool fibers to create long-lasting comfort tailored for every season."
+          description="Every blanket combines 100% premium performance microfiber with high-density plush weaving to create ultra-soft, long-lasting comfort tailored for every season."
           reels={[
             {
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-suffering-from-anxiety_23-2150859356.jpg",
@@ -145,7 +145,7 @@ export default function HomePage() {
           otherLabel="Mass Blankets"
           items={[
             {
-              title: "100% Organic Virgin Wool",
+              title: "100% Premium Performance Microfiber",
               ours: true,
               other: false
             },
@@ -170,7 +170,7 @@ export default function HomePage() {
               other: false
             },
             {
-              title: "Zero Synthetic Fibers",
+              title: "Wrinkle & Pill Resistant Weave",
               ours: true,
               other: false
             }
@@ -286,11 +286,11 @@ export default function HomePage() {
           items={[
             {
               title: "What materials do you use?",
-              description: "We blend ethically sourced long-staple organic cotton and soft virgin wool to create breathable, ultra-durable artisanal blankets."
+              description: "We use 100% premium performance microfiber—an ultra-soft, high-density polyester weave engineered for luxurious plush comfort and long-lasting durability."
             },
             {
               title: "Are the blankets machine washable?",
-              description: "Yes. Wash on a gentle, cold water cycle with mild liquid detergent, then lay flat to air dry to maintain fiber softness and shape."
+              description: "Yes. Machine wash on a gentle cold cycle with mild detergent and tumble dry on low heat for easy care and lasting softness."
             },
             {
               title: "Where are your blankets woven?",
@@ -301,8 +301,8 @@ export default function HomePage() {
               description: "Our collections feature standard throw sizes and expansive king bed dimensions tailored for effortless layering in any living space."
             },
             {
-              title: "How do I care for wool blends?",
-              description: "Spot clean minor spills with cool water. For periodic cleaning, use cold wool-safe cycles or eco-friendly dry cleaning."
+              title: "How do I care for performance microfiber?",
+              description: "Wash on a cold gentle cycle and tumble dry on low. Premium performance microfiber is shrink-resistant, wrinkle-free, and retains its softness wash after wash."
             },
             {
               title: "What is your shipping policy?",

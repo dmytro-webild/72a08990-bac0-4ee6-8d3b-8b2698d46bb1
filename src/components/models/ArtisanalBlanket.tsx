@@ -296,7 +296,7 @@ export default function ArtisanalBlanket({ color = "#dccaad" }: ArtisanalBlanket
   const parts = useParts(
     () => {
       const material = new THREE.MeshStandardMaterial({
-        name: "Soft knit wool material",
+        name: "Soft performance microfiber material",
         color: color,
         roughness: 0.82,
         metalness: 0.02,
