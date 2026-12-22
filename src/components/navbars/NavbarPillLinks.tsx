@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, Youtube, type LucideIcon } from "lucide-react";
 import { socialName, type SocialPlatform } from "@/components/shared/socialPlatforms";
@@ -38,13 +38,19 @@ const NavbarPillLinks = ({
 }: NavbarPillLinksProps) => {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const hidden = useRef(false);
   const shift = useMotionValue(0);
   const { scrollY } = useScroll();
   useMenuDialog(open, panelRef, () => setOpen(false));
 
+  useEffect(() => {
+    setScrolled(scrollY.get() > 40);
+  }, [scrollY]);
+
   useMotionValueEvent(scrollY, "change", (value) => {
+    setScrolled(value > 40);
     const previous = scrollY.getPrevious() ?? 0;
     const hide = !open && value > 120 && value > previous;
     if (hide === hidden.current) return;
@@ -57,7 +63,11 @@ const NavbarPillLinks = ({
       <motion.nav
         aria-label="Main"
         style={{ y: shift }}
-        className="fixed inset-x-0 top-0 z-50 px-[var(--gutter)] pt-[clamp(1.25rem,2.6vw,2.5rem)]"
+        className={`fixed inset-x-0 top-0 z-50 border-b px-[var(--gutter)] transition-[background-color,border-color,padding,backdrop-filter] duration-200 ${
+          scrolled
+            ? "bg-[rgba(30,19,14,0.88)] backdrop-blur-[12px] border-[rgba(255,255,255,0.08)] py-3.5"
+            : "bg-transparent border-transparent pt-[clamp(1.25rem,2.6vw,2.5rem)] pb-3"
+        }`}
       >
         <div className="flex items-center justify-between gap-[1rem] min-[94.5rem]:grid min-[94.5rem]:grid-cols-[1fr_auto_1fr]">
           <div className="flex min-w-0 items-center gap-[0.75rem]">
