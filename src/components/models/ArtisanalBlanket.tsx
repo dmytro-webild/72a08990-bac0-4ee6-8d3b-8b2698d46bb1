@@ -7,7 +7,7 @@ type ArtisanalBlanketProps = {
 };
 
 /**
- * Creates procedural high-detail normal and roughness maps for plush micro-fur waffle fabric.
+ * Creates 100x high-definition procedural normal and roughness maps for luxury performance microfiber waffle fabric.
  */
 function createFabricTextures(): {
   normalMap: THREE.CanvasTexture;
@@ -19,31 +19,40 @@ function createFabricTextures(): {
     return { normalMap: dummy, roughnessMap: dummy };
   }
 
-  const size = 512;
+  const size = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
 
   const heights = new Float32Array(size * size);
-  const cellCount = 18;
-  const cellSize = size / cellCount;
+  const numPuffsX = 20;
+  const numPuffsY = 26;
+  const cellW = size / numPuffsX;
+  const cellH = size / numPuffsY;
 
   for (let y = 0; y < size; y++) {
-    const cy = (y % cellSize) / cellSize;
-    const distY = Math.sin(cy * Math.PI);
+    const cy = (y % cellH) / cellH;
+    const sinY = Math.sin(cy * Math.PI);
 
     for (let x = 0; x < size; x++) {
-      const cx = (x % cellSize) / cellSize;
-      const distX = Math.sin(cx * Math.PI);
+      const cx = (x % cellW) / cellW;
+      const sinX = Math.sin(cx * Math.PI);
 
-      // Pillow block profile
-      const blockPuff = Math.pow(distX * distY, 0.6);
+      // Pillow block puff cushion profile
+      const puff = Math.pow(sinX * sinY, 0.55);
 
-      // Dense micro-fur fiber noise
-      const f1 = (Math.sin(x * 1.4 + y * 0.8) + Math.cos(x * 0.9 - y * 1.5)) * 0.06;
-      const f2 = (Math.sin(x * 3.1) * Math.cos(y * 3.1)) * 0.03;
+      // Waffle grid inner frame ridge
+      const rimX = Math.sin(Math.min(cx, 1 - cx) * Math.PI * 4.0);
+      const rimY = Math.sin(Math.min(cy, 1 - cy) * Math.PI * 4.0);
+      const rim = Math.max(0, rimX * rimY) * 0.18;
 
-      heights[y * size + x] = Math.max(0, Math.min(1, blockPuff * 0.75 + f1 + f2 + 0.15));
+      // Microfiber thread weave & cross-stitch fiber noise
+      const weave1 = Math.sin((x + y) * 0.45) * 0.04;
+      const weave2 = Math.cos((x - y) * 0.45) * 0.04;
+      const fiberFuzz = (Math.sin(x * 1.8 + y * 1.2) + Math.cos(x * 1.2 - y * 1.8)) * 0.025;
+
+      const totalH = Math.max(0, Math.min(1, puff * 0.7 + rim + weave1 + weave2 + fiberFuzz + 0.12));
+      heights[y * size + x] = totalH;
     }
   }
 
@@ -61,7 +70,7 @@ function createFabricTextures(): {
   const roughImg = roughCtx.createImageData(size, size);
   const rData = roughImg.data;
 
-  const normalStrength = 4.2;
+  const normalStrength = 5.2;
 
   for (let y = 0; y < size; y++) {
     const yPrev = (y - 1 + size) % size;
@@ -93,7 +102,8 @@ function createFabricTextures(): {
       nData[idx + 3] = 255;
 
       const hVal = heights[y * size + x];
-      const roughness = Math.floor((0.78 + (1 - hVal) * 0.18) * 255);
+      // Microfiber fuzz roughness variation
+      const roughness = Math.floor((0.76 + (1 - hVal) * 0.2) * 255);
       rData[idx] = roughness;
       rData[idx + 1] = roughness;
       rData[idx + 2] = roughness;
@@ -107,69 +117,80 @@ function createFabricTextures(): {
   const normalTexture = new THREE.CanvasTexture(normalCanvas);
   normalTexture.wrapS = THREE.RepeatWrapping;
   normalTexture.wrapT = THREE.RepeatWrapping;
-  normalTexture.repeat.set(18, 24);
+  normalTexture.repeat.set(20, 26);
+  normalTexture.anisotropy = 16;
 
   const roughnessTexture = new THREE.CanvasTexture(roughCanvas);
   roughnessTexture.wrapS = THREE.RepeatWrapping;
   roughnessTexture.wrapT = THREE.RepeatWrapping;
-  roughnessTexture.repeat.set(18, 24);
+  roughnessTexture.repeat.set(20, 26);
+  roughnessTexture.anisotropy = 16;
 
   return { normalMap: normalTexture, roughnessMap: roughnessTexture };
 }
 
 /**
- * Creates 3D organic plush blanket geometry with real 3D vertex pillow-block displacement and natural chair drape.
+ * Creates 3D organic plush blanket geometry with vertex pillow displacement, organic armchair drape,
+ * rolled hem borders, vertex ambient occlusion, and front/back faces.
  */
-function createBlanketGeometry(): THREE.BufferGeometry {
-  const width = 2.85;
-  const gridX = 140;
-  const gridY = 180;
+function createBlanketGeometry(baseColorHex: string): THREE.BufferGeometry {
+  const width = 2.95;
+  const gridX = 160;
+  const gridY = 200;
   const numVertsPerFace = (gridX + 1) * (gridY + 1);
 
   const positions: number[] = [];
   const uvs: number[] = [];
+  const colors: number[] = [];
   const indices: number[] = [];
 
-  const getPos = (u: number, v: number, isBack = false): [number, number, number] => {
+  const baseCol = new THREE.Color(baseColorHex);
+
+  const getPos = (u: number, v: number, isBack = false): { pos: [number, number, number]; ao: number } => {
     const x0 = (u - 0.5) * width;
     let y = 0;
     let z = 0;
 
-    // Organic armchair drape curve (backrest -> seat -> front drape)
-    if (v > 0.68) {
-      const t = (v - 0.68) / 0.32;
-      y = 0.52 + t * 0.75 - Math.sin(t * Math.PI) * 0.06;
-      z = -0.28 - t * 0.14 - Math.sin(t * Math.PI) * 0.2;
-    } else if (v > 0.3) {
-      const t = (v - 0.3) / 0.38;
-      y = -0.65 + t * 1.17;
-      z = Math.sin(t * Math.PI) * 0.22 - 0.06;
+    // Organic lounge chair drape curve (Backrest -> Seat -> Hanging Front Drape)
+    if (v > 0.65) {
+      const t = (v - 0.65) / 0.35;
+      y = 0.5 + t * 0.82 - Math.sin(t * Math.PI) * 0.07;
+      z = -0.28 - t * 0.16 - Math.sin(t * Math.PI) * 0.22;
+    } else if (v > 0.32) {
+      const t = (v - 0.32) / 0.33;
+      y = -0.68 + t * 1.18;
+      z = Math.sin(t * Math.PI) * 0.24 - 0.04;
     } else {
-      const t = (0.3 - v) / 0.3;
-      y = -0.65 - t * 0.65 + Math.sin(t * Math.PI) * 0.04;
-      z = 0.16 + t * 0.55;
+      const t = (0.32 - v) / 0.32;
+      y = -0.68 - t * 0.68 + Math.sin(t * Math.PI) * 0.05;
+      z = 0.2 + t * 0.52;
     }
 
-    // Heavy fabric vertical drape channels & ripple folds
-    const fold1 = Math.sin(u * Math.PI * 3.0 + v * 0.8) * 0.16;
-    const fold2 = Math.sin(u * Math.PI * 7.0 + v * 1.5) * 0.05;
-    const fold3 = Math.cos(u * Math.PI * 4.0 - v * 2.0) * 0.04;
-    const xShift = Math.sin(u * Math.PI * 2.5 + v * 1.8) * 0.035;
+    // Heavy fabric main folds and natural gravity sags
+    const fold1 = Math.sin(u * Math.PI * 3.2 + v * 0.85) * 0.17;
+    const fold2 = Math.sin(u * Math.PI * 7.2 - v * 1.4) * 0.055;
+    const fold3 = Math.cos(u * Math.PI * 4.5 + v * 2.1) * 0.045;
+    const xShift = Math.sin(u * Math.PI * 2.8 + v * 1.6) * 0.04;
 
     const x = x0 + xShift;
     z += fold1 + fold2 + fold3;
 
-    // 3D Puffy Pillow/Waffle Grid Displacement (directly matching ref-1.png)
-    const numPuffsX = 18;
-    const numPuffsY = 24;
+    // 3D Puffy Pillow / Waffle Grid Displacement
+    const numPuffsX = 20;
+    const numPuffsY = 26;
 
     const cellU = (u * numPuffsX) % 1;
     const cellV = (v * numPuffsY) % 1;
     const pX = Math.sin(cellU * Math.PI);
     const pY = Math.sin(cellV * Math.PI);
-    const puffProfile = Math.pow(pX * pY, 0.65);
-    const puffHeight = 0.055;
-    const puffDisp = puffProfile * puffHeight;
+    const puffProfile = Math.pow(pX * pY, 0.6);
+
+    const rimX = Math.sin(Math.min(cellU, 1 - cellU) * Math.PI * 4.0);
+    const rimY = Math.sin(Math.min(cellV, 1 - cellV) * Math.PI * 4.0);
+    const rimPuff = Math.max(0, rimX * rimY) * 0.012;
+
+    const puffHeight = 0.058;
+    const puffDisp = puffProfile * puffHeight + rimPuff;
 
     // Soft plush rolled hem border
     const edgeDistX = Math.min(u, 1 - u);
@@ -178,19 +199,23 @@ function createBlanketGeometry(): THREE.BufferGeometry {
 
     let borderEffect = 1;
     let hemDisp = 0;
-    if (edgeDist < 0.045) {
-      const t = edgeDist / 0.045;
+    if (edgeDist < 0.042) {
+      const t = edgeDist / 0.042;
       borderEffect = Math.sin(t * Math.PI * 0.5);
-      hemDisp = Math.sin(t * Math.PI) * 0.035;
+      hemDisp = Math.sin(t * Math.PI) * 0.038;
     }
 
     const netPuff = puffDisp * borderEffect + hemDisp;
-
-    const thickness = 0.045;
+    const thickness = 0.048;
     const normalZ = isBack ? -1 : 1;
     const totalZ = z + netPuff * normalZ + (isBack ? -thickness : thickness * 0.5);
 
-    return [x, y, totalZ];
+    // Vertex Ambient Occlusion calculation based on fold depth and waffle grooves
+    const foldCurvature = Math.abs(fold1 * 1.8) + Math.abs(fold2 * 1.2);
+    const waffleGroove = 1 - puffProfile * 0.25;
+    const aoFactor = Math.max(0.68, Math.min(1.0, (1.0 - foldCurvature * 0.35) * waffleGroove));
+
+    return { pos: [x, y, totalZ], ao: aoFactor };
   };
 
   // 1. Front face
@@ -198,9 +223,10 @@ function createBlanketGeometry(): THREE.BufferGeometry {
     const v = j / gridY;
     for (let i = 0; i <= gridX; i++) {
       const u = i / gridX;
-      const pos = getPos(u, v, false);
+      const { pos, ao } = getPos(u, v, false);
       positions.push(pos[0], pos[1], pos[2]);
       uvs.push(u, v);
+      colors.push(baseCol.r * ao, baseCol.g * ao, baseCol.b * ao);
     }
   }
 
@@ -209,9 +235,11 @@ function createBlanketGeometry(): THREE.BufferGeometry {
     const v = j / gridY;
     for (let i = 0; i <= gridX; i++) {
       const u = i / gridX;
-      const pos = getPos(u, v, true);
+      const { pos, ao } = getPos(u, v, true);
       positions.push(pos[0], pos[1], pos[2]);
       uvs.push(u, v);
+      const backAo = ao * 0.88;
+      colors.push(baseCol.r * backAo, baseCol.g * backAo, baseCol.b * backAo);
     }
   }
 
@@ -283,6 +311,93 @@ function createBlanketGeometry(): THREE.BufferGeometry {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  return geometry;
+}
+
+/**
+ * Creates 3D braided fringe tassels along the bottom hem of the blanket.
+ */
+function createTasselsGeometry(baseColorHex: string): THREE.BufferGeometry {
+  const tasselCount = 32;
+  const width = 2.95;
+
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+
+  const baseCol = new THREE.Color(baseColorHex);
+
+  let vertexIndex = 0;
+
+  for (let t = 0; t < tasselCount; t++) {
+    const u = (t + 0.5) / tasselCount;
+    const x0 = (u - 0.5) * width;
+    const v = 0; // Bottom hem
+
+    const y0 = -1.36 - Math.sin(Math.PI * (0.32 - v)) * 0.05;
+    const z0 = 0.72 + Math.sin(u * Math.PI * 3.2) * 0.17;
+
+    const tasselLength = 0.26;
+    const strandSegments = 8;
+
+    // Create 3 braided yarn strands per tassel
+    for (let s = 0; s < 3; s++) {
+      const strandAngle = (s / 3) * Math.PI * 2;
+      const strandOffset = 0.015;
+
+      const startIndex = vertexIndex;
+
+      for (let seg = 0; seg <= strandSegments; seg++) {
+        const segT = seg / strandSegments;
+        const len = segT * tasselLength;
+
+        // Twist and dangle sway curve
+        const twist = Math.sin(segT * Math.PI * 3.0 + strandAngle) * 0.018;
+        const swayX = Math.sin(u * 12 + segT * 4) * 0.012;
+
+        const px = x0 + Math.cos(strandAngle) * strandOffset + swayX;
+        const py = y0 - len;
+        const pz = z0 + Math.sin(strandAngle) * strandOffset + twist;
+
+        const strandRadius = 0.007 * (1 - segT * 0.4);
+
+        // Cylinder cross section (4 points)
+        for (let c = 0; c < 4; c++) {
+          const cAngle = (c / 4) * Math.PI * 2;
+          const cx = px + Math.cos(cAngle) * strandRadius;
+          const cy = py;
+          const cz = pz + Math.sin(cAngle) * strandRadius;
+
+          positions.push(cx, cy, cz);
+          uvs.push(c / 4, segT);
+
+          const ao = (0.75 + segT * 0.25) * (0.85 + Math.sin(strandAngle) * 0.15);
+          colors.push(baseCol.r * ao, baseCol.g * ao, baseCol.b * ao);
+          vertexIndex++;
+        }
+
+        if (seg < strandSegments) {
+          const curr = startIndex + seg * 4;
+          const next = startIndex + (seg + 1) * 4;
+          for (let c = 0; c < 4; c++) {
+            const cNext = (c + 1) % 4;
+            indices.push(curr + c, next + c, curr + cNext);
+            indices.push(curr + cNext, next + c, next + cNext);
+          }
+        }
+      }
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
 
@@ -291,33 +406,59 @@ function createBlanketGeometry(): THREE.BufferGeometry {
 
 export default function ArtisanalBlanket({ color = "#dccaad" }: ArtisanalBlanketProps) {
   const textures = useMemo(() => createFabricTextures(), []);
-  const blanketGeometry = useMemo(() => createBlanketGeometry(), []);
+  const blanketGeometry = useMemo(() => createBlanketGeometry(color), [color]);
+  const tasselsGeometry = useMemo(() => createTasselsGeometry(color), [color]);
 
   const parts = useParts(
     () => {
-      const material = new THREE.MeshStandardMaterial({
+      const material = new THREE.MeshPhysicalMaterial({
         name: "Soft performance microfiber material",
-        color: color,
-        roughness: 0.82,
-        metalness: 0.02,
+        color: new THREE.Color(color),
+        roughness: 0.84,
+        metalness: 0.0,
+        sheen: 1.0,
+        sheenRoughness: 0.36,
+        sheenColor: new THREE.Color("#fff7ec"),
         normalMap: textures.normalMap,
-        normalScale: new THREE.Vector2(0.6, 0.6),
+        normalScale: new THREE.Vector2(0.95, 0.95),
         roughnessMap: textures.roughnessMap,
+        vertexColors: true,
         side: THREE.FrontSide,
+      });
+
+      const tasselMaterial = new THREE.MeshPhysicalMaterial({
+        name: "Tassel fringe material",
+        color: new THREE.Color(color),
+        roughness: 0.88,
+        metalness: 0.0,
+        sheen: 0.8,
+        sheenRoughness: 0.4,
+        sheenColor: new THREE.Color("#fff7ec"),
+        vertexColors: true,
+        side: THREE.DoubleSide,
       });
 
       return {
         blanket: blanketGeometry,
+        tassels: tasselsGeometry,
         material,
+        tasselMaterial,
       };
     },
-    [color, textures, blanketGeometry],
+    [color, textures, blanketGeometry, tasselsGeometry],
   );
 
   return (
     <group name="artisanal-blanket">
+      {/* Dedicated studio lights for physical fabric sheen and depth shadows */}
+      <directionalLight position={[6, 8, 7]} intensity={1.4} color="#fff9ef" />
+      <directionalLight position={[-6, -3, -4]} intensity={0.65} color="#dce8ff" />
+      <directionalLight position={[0, 4, -6]} intensity={0.45} color="#fff1e0" />
+      <ambientLight intensity={0.55} />
+
       <group name="part-blanket">
         <mesh name="blanket-body" geometry={parts.blanket} material={parts.material} />
+        <mesh name="blanket-tassels" geometry={parts.tassels} material={parts.tasselMaterial} />
       </group>
     </group>
   );
