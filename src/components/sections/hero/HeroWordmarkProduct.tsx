@@ -125,6 +125,7 @@ const HeroWordmarkProduct = ({
 
   return (
     <section
+      id="hero"
       aria-label={ariaLabel ?? brand}
       className={cn(
         "relative flex min-h-svh flex-col justify-between overflow-hidden pt-[clamp(6.5rem,16vw,8.5rem)] text-foreground lg:min-h-[max(100svh,44rem)]",

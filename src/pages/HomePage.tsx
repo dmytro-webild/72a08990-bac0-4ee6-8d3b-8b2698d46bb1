@@ -7,6 +7,7 @@ import FaqCircleRows from "@/components/sections/faq/FaqCircleRows";
 import ContactPanelForm from "@/components/sections/contact/ContactPanelForm";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderWordmarkRise from "@/components/loaders/LoaderWordmarkRise";
+import MobileStickyBar from "@/components/ui/MobileStickyBar";
 
 export default function HomePage() {
   return (
@@ -125,15 +126,16 @@ export default function HomePage() {
           accent="Doors open December 29 · Join the waitlist for first dibs"
           fields={[
             {
-              name: "name",
-              label: "Full Name",
-              placeholder: "Enter your full name",
-            },
-            {
               name: "email",
               label: "Email Address",
               type: "email",
               placeholder: "you@email.com",
+              required: true,
+            },
+            {
+              name: "name",
+              label: "Name (optional)",
+              placeholder: "Enter your full name",
             },
             {
               name: "message",
@@ -152,6 +154,8 @@ export default function HomePage() {
           errorText="Could not join waitlist, please check your information and try again"
         />
       </div>
+
+      <MobileStickyBar />
     </>
   );
 }
