@@ -42,9 +42,9 @@ const AboutTiltedReels = ({
   statement = "Two friends from a small town in Wisconsin who love giving gifts started Get Wrapped.",
   description = "We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort.",
   reels = [
-    { imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-knitted-caps_23-2148923311.jpg", imageAlt: "Woman holding knitted caps" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/cheerful-woman-with-mug-bed_23-2147737666.jpg", imageAlt: "Cheerful woman with mug on bed" },
-    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=1", imageAlt: "Camel Cloud Bubble throw on chair" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png", imageAlt: "All six colors of Get Wrapped Cloud Bubble Plush Throw stacked" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png", imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png", imageAlt: "Camel Cloud Bubble throw on chair" },
   ],
   primaryButton = { text: "Shop Collection", href: "#product" },
   model,
@@ -126,9 +126,6 @@ const AboutTiltedReels = ({
             {primaryButton && (
               <motion.div {...rise(0.26)} className="flex flex-wrap items-center gap-x-[clamp(1.25rem,2.2vw,1.9rem)] gap-y-4 pt-[clamp(0.75rem,1.4vw,1.25rem)]">
                 <MoreArrowPill text={primaryButton.text} href={primaryButton.href} />
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-3 py-1 rounded-full bg-secondary/60">
-                  Wisconsin Crafted Idea
-                </span>
               </motion.div>
             )}
           </div>

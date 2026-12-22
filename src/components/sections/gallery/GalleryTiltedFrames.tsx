@@ -24,20 +24,20 @@ type GalleryTiltedFramesProps = {
   className?: string;
 };
 
-const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const photo = () => `https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png`;
 
 const GalleryTiltedFrames = ({
   title = "Life with a little more.",
   accent = "Shared by you.",
   items = [
-    { imageSrc: photo(2696064), imageAlt: "Two cooks in an open kitchen", title: "Sunday prep" },
-    { imageSrc: photo(40105328), imageAlt: "Woman deadlifting in a bright gym", title: "After the session" },
-    { imageSrc: photo(1813466), imageAlt: "Coffee and pastries in a cafe", title: "Morning stop" },
-    { imageSrc: photo(1268855), imageAlt: "Friends walking a jetty", title: "Out for the day" },
+    { imageSrc: photo(), imageAlt: "Two cooks in an open kitchen", title: "Sunday prep" },
+    { imageSrc: photo(), imageAlt: "Woman deadlifting in a bright gym", title: "After the session" },
+    { imageSrc: photo(), imageAlt: "Coffee and pastries in a cafe", title: "Morning stop" },
+    { imageSrc: photo(), imageAlt: "Friends walking a jetty", title: "Out for the day" },
   ],
   model,
   media = "model",
-  productImageSrc = "https://images.pexels.com/photos/2067628/pexels-photo-2067628.jpeg?auto=compress&w=1200",
+  productImageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png",
   productImageAlt = "Latte art in a ceramic cup",
   ariaLabel,
   className,

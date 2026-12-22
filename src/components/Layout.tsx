@@ -107,8 +107,8 @@ export default function Layout() {
             text: "Back to top",
             href: "#hero"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/knitted-warm-sweaters_169016-1456.jpg"
-          imageAlt="knitted warm sweaters"
+          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png"
+          imageAlt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
           model={{
             at: 0,
             rz: 0,
