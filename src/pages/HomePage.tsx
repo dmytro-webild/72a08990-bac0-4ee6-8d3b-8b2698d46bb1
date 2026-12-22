@@ -49,7 +49,7 @@ export default function HomePage() {
               title: "premium microfiber",
             },
             {
-              value: "150 x 200",
+              value: "150 × 200",
               unit: "cm",
               title: "big enough to share",
             },

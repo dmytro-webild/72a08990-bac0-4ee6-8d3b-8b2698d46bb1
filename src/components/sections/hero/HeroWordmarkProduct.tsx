@@ -85,7 +85,7 @@ const HeroWordmarkProduct = ({
   primaryButton = { text: "Shop Collection", href: "#product" },
   items = [
     { value: "100", unit: "%", title: "premium microfiber" },
-    { value: "150 x 200", unit: "cm", title: "big enough to share" },
+    { value: "150 × 200", unit: "cm", title: "big enough to share" },
     { value: "100", unit: "%", title: "durable softness" },
   ],
   marquee = "GET WRAPPED IN SOFTNESS",
@@ -187,21 +187,16 @@ const HeroWordmarkProduct = ({
           </div>
 
           {items.length > 0 && (
-            <ul className="relative z-20 flex w-full items-center justify-center gap-[clamp(0.25rem,1.8vw,1.25rem)] -mt-6 sm:-mt-10 lg:-mt-14 pb-2">
+            <ul className="relative z-20 flex flex-row items-start justify-center gap-[16px] sm:gap-[24px] w-full -mt-6 sm:-mt-10 lg:-mt-14 pb-2">
               {items.map((item, i) => {
-                const isCenter = i === 1 || items.length === 1;
-                const formattedValue = item.value === "150x200" ? "150 x 200" : item.value;
+                const isCenter = i === 1 || (items.length !== 3 && i === Math.floor(items.length / 2));
+                const rawValue = item.value;
+                const formattedValue = (rawValue === "150x200" || rawValue === "150 x 200" || rawValue === "150 × 200")
+                  ? "150 × 200"
+                  : (item.unit && item.unit !== "%" && item.unit !== "cm" ? `${rawValue}${item.unit}` : (item.unit === "%" ? `${rawValue}%` : rawValue));
 
                 return (
-                  <li
-                    key={`${i}-${item.title}`}
-                    className={cn(
-                      "shrink-0 transition-transform duration-300",
-                      isCenter
-                        ? "translate-y-3 sm:translate-y-4 lg:translate-y-5"
-                        : "-translate-y-3 sm:-translate-y-4 lg:-translate-y-5"
-                    )}
-                  >
+                  <li key={`${i}-${item.title}`} className="shrink-0">
                     <motion.div
                       initial={reduce ? false : { scale: 0.6, opacity: 0 }}
                       animate={show({ scale: 1, opacity: 1 })}
@@ -209,44 +204,36 @@ const HeroWordmarkProduct = ({
                         scale: { type: "spring", stiffness: 260, damping: 14, delay: 0.2 + i * 0.08 },
                         opacity: { duration: 0.3, delay: 0.2 + i * 0.08 },
                       }}
+                      style={{ borderRadius: "50%" }}
                       className={cn(
-                        "flex flex-col items-center justify-center rounded-full bg-background text-foreground border border-border/60 shadow-xl text-center select-none overflow-hidden",
+                        "flex flex-col items-center justify-center text-center select-none overflow-hidden rounded-full bg-background text-foreground border border-border/60 shadow-xl",
                         isCenter
-                          ? "w-[clamp(7.35rem,30.8vw,12.5rem)] h-[clamp(7.35rem,30.8vw,12.5rem)] p-2 sm:p-3.5 lg:p-5"
-                          : "w-[clamp(5.25rem,22vw,8.9rem)] h-[clamp(5.25rem,22vw,8.9rem)] p-1.5 sm:p-2.5 lg:p-3.5"
+                          ? "w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] p-[12px] sm:p-[20px]"
+                          : "w-[104px] h-[104px] sm:w-[140px] sm:h-[140px] p-[8px] sm:p-[20px] -mt-[28px]"
                       )}
                     >
                       {isCenter ? (
                         <>
-                          <div className="flex items-baseline justify-center gap-1 font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight">
-                            <span className="text-[clamp(1rem,3.8vw,1.6rem)] whitespace-nowrap">
-                              {formattedValue}
+                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-[clamp(26px,3vw,36px)]">
+                            {formattedValue}
+                          </span>
+                          {item.unit && (
+                            <span className="text-[14px] font-sans font-medium uppercase tracking-wider opacity-80 mt-1 leading-none">
+                              {item.unit}
                             </span>
-                            {item.unit && (
-                              <span className="text-[clamp(0.6rem,2vw,0.85rem)] font-sans font-medium uppercase tracking-wider opacity-80">
-                                {item.unit}
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-1 sm:mt-1.5 max-w-[88%] font-[family-name:var(--font-heading)] text-[clamp(0.6rem,2.1vw,0.85rem)] font-medium leading-[1.05] tracking-tight text-foreground/90">
+                          )}
+                          <span className="text-[12px] font-[family-name:var(--font-heading)] font-medium leading-tight tracking-tight text-foreground/90 mt-1 max-w-[90%]">
                             {item.title}
-                          </p>
+                          </span>
                         </>
                       ) : (
                         <>
-                          <div className="flex items-baseline justify-center gap-0.5 font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight">
-                            <span className="text-[clamp(0.95rem,3.4vw,1.35rem)] whitespace-nowrap">
-                              {formattedValue}
-                            </span>
-                            {item.unit && (
-                              <span className="text-[clamp(0.6rem,2vw,0.85rem)] font-sans font-medium uppercase tracking-wider opacity-80">
-                                {item.unit}
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-0.5 sm:mt-1 max-w-[88%] font-[family-name:var(--font-heading)] text-[clamp(0.55rem,1.8vw,0.78rem)] font-medium leading-[1.05] tracking-tight text-foreground/90">
+                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-[clamp(26px,3vw,34px)]">
+                            {formattedValue}
+                          </span>
+                          <span className="text-[11px] sm:text-[12px] font-[family-name:var(--font-heading)] font-medium leading-tight tracking-tight text-foreground/90 mt-1 max-w-[90%]">
                             {item.title}
-                          </p>
+                          </span>
                         </>
                       )}
                     </motion.div>
