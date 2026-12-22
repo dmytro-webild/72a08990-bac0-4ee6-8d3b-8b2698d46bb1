@@ -7,6 +7,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import Media from "@/components/kit/Media";
+import { CompactCountdown } from "@/components/ui/Countdown";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -134,6 +135,8 @@ export default function ProductColorPicker({
                 <img
                   src="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png"
                   alt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
+                  loading="lazy"
+                  decoding="async"
                   className="size-12 rounded-lg object-cover border border-border/40"
                 />
                 <div>
@@ -230,12 +233,22 @@ export default function ProductColorPicker({
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <MoreArrowPill
-                text={`Join the Waitlist — ${price} at launch`}
-                href="#contact"
-                onClick={() => updateFormColor(selectedColor.name)}
-              />
+            <div className="flex flex-col gap-3 pt-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <MoreArrowPill
+                  text={`Join the Waitlist — ${price} at launch`}
+                  href="#contact"
+                  onClick={() => updateFormColor(selectedColor.name)}
+                />
+              </div>
+
+              {/* Trust Row */}
+              <p className="text-xs text-muted-foreground font-medium pt-1">
+                30-day returns · Machine washable · Ships in 1–3 business days
+              </p>
+
+              {/* Compact Live Countdown */}
+              <CompactCountdown />
             </div>
           </div>
         </div>

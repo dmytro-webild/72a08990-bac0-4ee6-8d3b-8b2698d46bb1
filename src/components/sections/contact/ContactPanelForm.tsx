@@ -6,6 +6,7 @@ import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { WaitlistCountdown } from "@/components/ui/Countdown";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -36,8 +37,8 @@ const ContactPanelForm = ({
   title = "Join the Waitlist",
   accent = "Doors open December 29 · Join the waitlist for first dibs",
   fields = [
-    { name: "name", label: "Full Name", placeholder: "Enter your full name" },
     { name: "email", label: "Email Address", type: "email", placeholder: "you@email.com", required: true },
+    { name: "name", label: "Name (optional)", placeholder: "Enter your full name" },
     { name: "message", label: "Message or Color Preference", type: "textarea", placeholder: "Let us know your favorite color or question", defaultValue: "Color: Camel" },
   ],
   button = { text: "Get First Dibs", href: "#" },
@@ -73,11 +74,13 @@ const ContactPanelForm = ({
   };
 
   return (
-    <section aria-label={ariaLabel ?? `${title} ${accent}`.trim()} {...modelChapter(isModel ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section id="contact" aria-label={ariaLabel ?? `${title} ${accent}`.trim()} {...modelChapter(isModel ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className={cn("mx-auto grid w-[var(--container)] items-stretch gap-[var(--gap)]", isModel && "lg:grid-cols-2")}>
         <div className={cn("flex flex-col gap-[clamp(1.5rem,3vw,3rem)] lg:py-[clamp(1rem,3vw,2.5rem)]", !isModel && "lg:grid lg:grid-cols-2 lg:items-start lg:gap-[var(--gap)] lg:py-0")}>
           <MoreTwoTone title={title} accent={accent} className="max-w-[12em]" />
-          <form onSubmit={handleSubmit} className="flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)]">
+          <div className="flex flex-col">
+            <WaitlistCountdown />
+            <form onSubmit={handleSubmit} className="flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)]">
             {form.honeypot}
             {fields.map((field, index) => (
               <motion.label
@@ -135,6 +138,7 @@ const ContactPanelForm = ({
               </motion.div>
             )}
           </form>
+        </div>
         </div>
 
         {isModel && (
