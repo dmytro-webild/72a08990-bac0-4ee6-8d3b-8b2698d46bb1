@@ -260,8 +260,8 @@ const HeroWordmarkProduct = ({
                       className={cn(
                         "flex flex-col items-center justify-center text-center select-none overflow-hidden rounded-full bg-background/90 backdrop-blur-md text-foreground border border-border/60 shadow-2xl",
                         isCenter
-                          ? "w-[128px] h-[128px] sm:w-[200px] sm:h-[200px] p-[6px] sm:p-[20px]"
-                          : "w-[92px] h-[92px] sm:w-[140px] sm:h-[140px] p-[4px] sm:p-[20px] -mt-[16px] sm:-mt-[28px]"
+                          ? "w-[128px] h-[128px] sm:w-[200px] sm:h-[200px] p-[10px] sm:p-[20px]"
+                          : "w-[92px] h-[92px] sm:w-[140px] sm:h-[140px] p-[8px] sm:p-[20px] -mt-[16px] sm:-mt-[28px]"
                       )}
                     >
                       {isCenter ? (
@@ -270,7 +270,7 @@ const HeroWordmarkProduct = ({
                             {formattedValue}
                           </span>
                           {item.unit && (
-                            <span className="text-[10px] sm:text-[14px] font-sans font-medium uppercase tracking-wider opacity-80 mt-0.5 sm:mt-1 leading-none">
+                            <span className="text-[10px] sm:text-[12px] font-sans font-medium uppercase tracking-wider opacity-80 mt-0.5 sm:mt-1 leading-none">
                               {item.unit}
                             </span>
                           )}
