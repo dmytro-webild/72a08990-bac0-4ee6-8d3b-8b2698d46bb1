@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useFitWidth } from "@/components/kit/useFitWidth";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
@@ -85,7 +85,7 @@ const HeroWordmarkProduct = ({
   primaryButton = { text: "Shop Collection", href: "#product" },
   items = [
     { value: "100", unit: "%", title: "premium microfiber" },
-    { value: "150x200", unit: "cm", title: "big enough to share" },
+    { value: "150 x 200", unit: "cm", title: "big enough to share" },
     { value: "100", unit: "%", title: "durable softness" },
   ],
   marquee = "GET WRAPPED IN SOFTNESS",
@@ -109,7 +109,6 @@ const HeroWordmarkProduct = ({
   useFitWidth(brandBox, brandRow, brand);
   const [first = "", ...rest] = title.trim().split(/\s+/);
   const lines = [[first], rest].filter((line) => line.length && line[0]);
-  const n = Math.max(items.length, 1);
   let wordIndex = 0;
 
   useEffect(() => {
@@ -185,53 +184,75 @@ const HeroWordmarkProduct = ({
               {media === "image" && <MoreProductPhoto imageSrc={productImageSrc} imageAlt={productImageAlt} />}
             </div>
 
-            {items.length > 0 && (
-              <ul className="absolute inset-0 hidden lg:block">
-                {items.map((item, i) => {
-                  const angle = ((n > 1 ? -124 - (92 * i) / (n - 1) : -170) * Math.PI) / 180;
-                  return (
-                    <li
-                      key={`${i}-${item.title}`}
-                      style={{ left: `${(50 + 50 * Math.cos(angle)).toFixed(2)}%`, top: `${(50 + 50 * Math.sin(angle)).toFixed(2)}%` } as CSSProperties}
-                      className="@container absolute z-10 size-[clamp(6.5rem,calc(var(--orbit)*0.28),8.75rem)] -translate-x-1/2 -translate-y-1/2"
-                    >
-                      <motion.div
-                        initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-                        animate={show({ scale: 1, opacity: 1 })}
-                        transition={{ scale: { type: "spring", stiffness: 260, damping: 14, delay: 0.2 + i * 0.08 }, opacity: { duration: 0.3, delay: 0.2 + i * 0.08 } }}
-                        className="flex size-full flex-col items-center justify-center gap-[5cqw] rounded-full bg-background text-foreground"
-                      >
-                        <div className="flex items-baseline font-[family-name:var(--font-heading)] font-semibold leading-[0.75] tracking-[-0.03em]">
-                          <p className="whitespace-nowrap text-[length:37cqw]">{item.value}</p>
-                          {item.unit && <p className="whitespace-nowrap text-[length:21cqw] uppercase">{item.unit}</p>}
-                        </div>
-                        <p className="max-w-[86%] text-center font-[family-name:var(--font-heading)] text-[length:14.5cqw] font-medium leading-[0.92] tracking-[-0.03em]">{item.title}</p>
-                      </motion.div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
           </div>
 
           {items.length > 0 && (
-            <ul className="flex justify-center gap-[0.75rem] lg:hidden">
-              {items.map((item, i) => (
-                <li key={`${i}-${item.title}`} className="@container size-[min(7.5rem,27vw)]">
-                  <motion.div
-                    initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-                    animate={show({ scale: 1, opacity: 1 })}
-                    transition={{ scale: { type: "spring", stiffness: 260, damping: 14, delay: 0.2 + i * 0.08 }, opacity: { duration: 0.3, delay: 0.2 + i * 0.08 } }}
-                    className="flex size-full flex-col items-center justify-center gap-[5cqw] rounded-full bg-background text-foreground"
+            <ul className="relative z-20 flex w-full items-center justify-center gap-[clamp(0.25rem,1.8vw,1.25rem)] -mt-6 sm:-mt-10 lg:-mt-14 pb-2">
+              {items.map((item, i) => {
+                const isCenter = i === 1 || items.length === 1;
+                const formattedValue = item.value === "150x200" ? "150 x 200" : item.value;
+
+                return (
+                  <li
+                    key={`${i}-${item.title}`}
+                    className={cn(
+                      "shrink-0 transition-transform duration-300",
+                      isCenter
+                        ? "translate-y-3 sm:translate-y-4 lg:translate-y-5"
+                        : "-translate-y-3 sm:-translate-y-4 lg:-translate-y-5"
+                    )}
                   >
-                    <div className="flex items-baseline font-[family-name:var(--font-heading)] font-semibold leading-[0.75] tracking-[-0.03em]">
-                      <p className="whitespace-nowrap text-[length:37cqw]">{item.value}</p>
-                      {item.unit && <p className="whitespace-nowrap text-[length:21cqw] uppercase">{item.unit}</p>}
-                    </div>
-                    <p className="max-w-[86%] text-center font-[family-name:var(--font-heading)] text-[length:14.5cqw] font-medium leading-[0.92] tracking-[-0.03em]">{item.title}</p>
-                  </motion.div>
-                </li>
-              ))}
+                    <motion.div
+                      initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+                      animate={show({ scale: 1, opacity: 1 })}
+                      transition={{
+                        scale: { type: "spring", stiffness: 260, damping: 14, delay: 0.2 + i * 0.08 },
+                        opacity: { duration: 0.3, delay: 0.2 + i * 0.08 },
+                      }}
+                      className={cn(
+                        "flex flex-col items-center justify-center rounded-full bg-background text-foreground border border-border/60 shadow-xl text-center select-none overflow-hidden",
+                        isCenter
+                          ? "w-[clamp(7.35rem,30.8vw,12.5rem)] h-[clamp(7.35rem,30.8vw,12.5rem)] p-2 sm:p-3.5 lg:p-5"
+                          : "w-[clamp(5.25rem,22vw,8.9rem)] h-[clamp(5.25rem,22vw,8.9rem)] p-1.5 sm:p-2.5 lg:p-3.5"
+                      )}
+                    >
+                      {isCenter ? (
+                        <>
+                          <div className="flex items-baseline justify-center gap-1 font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight">
+                            <span className="text-[clamp(1rem,3.8vw,1.6rem)] whitespace-nowrap">
+                              {formattedValue}
+                            </span>
+                            {item.unit && (
+                              <span className="text-[clamp(0.6rem,2vw,0.85rem)] font-sans font-medium uppercase tracking-wider opacity-80">
+                                {item.unit}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 sm:mt-1.5 max-w-[88%] font-[family-name:var(--font-heading)] text-[clamp(0.6rem,2.1vw,0.85rem)] font-medium leading-[1.05] tracking-tight text-foreground/90">
+                            {item.title}
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex items-baseline justify-center gap-0.5 font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight">
+                            <span className="text-[clamp(0.95rem,3.4vw,1.35rem)] whitespace-nowrap">
+                              {formattedValue}
+                            </span>
+                            {item.unit && (
+                              <span className="text-[clamp(0.6rem,2vw,0.85rem)] font-sans font-medium uppercase tracking-wider opacity-80">
+                                {item.unit}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 sm:mt-1 max-w-[88%] font-[family-name:var(--font-heading)] text-[clamp(0.55rem,1.8vw,0.78rem)] font-medium leading-[1.05] tracking-tight text-foreground/90">
+                            {item.title}
+                          </p>
+                        </>
+                      )}
+                    </motion.div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
