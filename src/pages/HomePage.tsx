@@ -101,7 +101,7 @@ export default function HomePage() {
         <TextureCloseUp
           title="Tactile Cloud Softness"
           accent="Feel the Difference."
-          description="Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and pill-free."
+          description="Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and soft."
           imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png"
           imageAlt="Hand feeling the plush Cloud Bubble texture of Get Wrapped blanket"
         />
@@ -112,7 +112,7 @@ export default function HomePage() {
           title="The Ultimate Valentine's Gift"
           accent="Wrapped in Softness."
           description="Give the gift of cozy warmth with our Cloud Bubble Plush Throw in romantic Blush or any of our six signature shades. Order by January 20 for delivery by February 14."
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-beautiful-couple-kissing-bed_23-2148406082.jpg"
+          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png"
           imageAlt="Get Wrapped Blush Cloud Bubble Plush Blanket as Valentine's gift"
         />
       </div>
@@ -126,15 +126,15 @@ export default function HomePage() {
           description="We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort."
           reels={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/stack-cozy-knitted-sweaters-wooden-background_169016-51567.jpg",
-              imageAlt: "Stack of cozy knitted sweaters on wooden background",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png",
+              imageAlt: "All six colors of Get Wrapped Cloud Bubble Plush Throw stacked",
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/hand-holding-cookie-book-near-hot-drink-plaid_23-2147887697.jpg",
-              imageAlt: "Hand holding cookie on book near hot drink in plaid",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png",
+              imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed",
             },
             {
-              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=2",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
               imageAlt: "Camel Cloud Bubble throw on chair",
             },
           ]}

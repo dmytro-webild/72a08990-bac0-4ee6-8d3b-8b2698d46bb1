@@ -32,22 +32,22 @@ const COLORS: ColorOption[] = [
     name: "Ivory",
     hex: "#F7F4EE",
     borderHex: "#DCD6CD",
-    imageSrc: "https://img.b2bpic.net/free-photo/composition-with-candles-table-living-room_169016-5610.jpg",
-    imageAlt: "Composition with candles on the table in the living room",
+    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-ivory-sofa.png",
+    imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Ivory on a sofa",
   },
   {
     id: "blush",
     name: "Blush",
     hex: "#E8B4B8",
-    imageSrc: "https://img.b2bpic.net/free-photo/young-woman-bed_329181-15028.jpg",
-    imageAlt: "Young woman in bed",
+    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png",
+    imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Blush",
   },
   {
     id: "oat",
     name: "Oat",
     hex: "#D8C6B6",
-    imageSrc: "https://img.b2bpic.net/free-photo/top-view-morning-coffee-cup-bed-with-copy-space_23-2148796996.jpg",
-    imageAlt: "Top view of morning coffee cup on bed with copy space",
+    imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png",
+    imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed",
   },
   {
     id: "grey",
@@ -125,8 +125,8 @@ export default function ProductColorPicker({
             <div className="flex items-center justify-between p-3.5 rounded-[var(--radius-card)] bg-card border border-border/40">
               <div className="flex items-center gap-3">
                 <img
-                  src="https://img.b2bpic.net/free-photo/assortment-beige-tone-colored-pants_23-2150773377.jpg"
-                  alt="Assortment of beige tone colored pants"
+                  src="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png"
+                  alt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
                   className="size-12 rounded-lg object-cover border border-border/40"
                 />
                 <div>

@@ -16,7 +16,7 @@ type ImageScrollParallaxProps = {
 };
 
 const ImageScrollParallax = ({
-  imageSrc = "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  imageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png",
   imageAlt = "",
   strength = 0.15,
   className = "",

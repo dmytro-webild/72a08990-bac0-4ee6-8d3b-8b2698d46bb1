@@ -25,7 +25,7 @@ type TestimonialPhotoRailProps = {
 const TestimonialPhotoRail = ({
   title = "Clean. Green. Goodness.",
   label = "Don't take our word for it",
-  imageSrc = "https://images.pexels.com/photos/1855214/pexels-photo-1855214.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  imageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png",
   imageAlt = "",
   items = [
     { title: "Best one yet!", quote: "Creamy, not too sweet and it keeps me full until lunch.", name: "Daniela A.", badge: "Verified" },

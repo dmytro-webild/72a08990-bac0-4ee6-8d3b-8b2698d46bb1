@@ -56,7 +56,7 @@ const ProductCompareTable = ({
   ],
   model,
   media = "model",
-  productImageSrc = "https://images.pexels.com/photos/26348192/pexels-photo-26348192.jpeg?auto=compress&w=1200",
+  productImageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
   productImageAlt = "Amber bottles lined up on a warm set",
   ariaLabel,
   className,

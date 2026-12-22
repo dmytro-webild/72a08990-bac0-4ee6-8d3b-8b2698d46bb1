@@ -20,7 +20,7 @@ type TextureCloseUpProps = {
 export default function TextureCloseUp({
   title = "Tactile Cloud Softness",
   accent = "Feel the Difference.",
-  description = "Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and pill-free.",
+  description = "Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and soft.",
   imageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png",
   imageAlt = "Hand feeling the plush Cloud Bubble texture of Get Wrapped blanket",
   className,
@@ -71,7 +71,7 @@ export default function TextureCloseUp({
               </div>
               <div className="p-4 rounded-[var(--radius-card)] bg-card border border-border/40 flex flex-col gap-1">
                 <span className="text-sm font-semibold text-foreground">100% Premium Microfiber</span>
-                <span className="text-xs text-muted-foreground">100% polyester microfiber crafted for 100% durable softness.</span>
+                <span className="text-xs text-muted-foreground">100% polyester microfiber designed for 100% durable softness.</span>
               </div>
               <div className="p-4 rounded-[var(--radius-card)] bg-card border border-border/40 flex flex-col gap-1">
                 <span className="text-sm font-semibold text-foreground">150 x 200 cm Dimension</span>
