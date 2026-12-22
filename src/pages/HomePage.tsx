@@ -6,26 +6,12 @@ import AboutTiltedReels from "@/components/sections/about/AboutTiltedReels";
 import FaqCircleRows from "@/components/sections/faq/FaqCircleRows";
 import ContactPanelForm from "@/components/sections/contact/ContactPanelForm";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkRise from "@/components/loaders/LoaderWordmarkRise";
-import ArtisanalBlanket from "@/components/models/ArtisanalBlanket";
 
 export default function HomePage() {
   return (
     <>
       <ScrollToneBackdrop />
-
-      <ModelStage
-        model={<ArtisanalBlanket color="#CDAE8A" />}
-        finishes={{
-          "Soft performance microfiber material": {
-            color: "#CDAE8A",
-            metalness: 0.0,
-            roughness: 1.0,
-          },
-        }}
-        scale={1.1}
-      />
 
       <LoaderWordmarkRise
         brand="Get Wrapped"
@@ -34,7 +20,6 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroWordmarkProduct" data-webild-section-id="HeroWordmarkProduct-1" data-section="hero">
         <HeroWordmarkProduct
-          media="model"
           brand="Get Wrapped"
           title="PURE LUXURY COMFORT"
           description="100% polyester premium microfiber throw with signature puffy cloud bubbles. 150 x 200 cm of pure durable softness."
@@ -61,30 +46,8 @@ export default function HomePage() {
           ]}
           introDelay={1.6}
           marquee="PURE CLOUD SOFTNESS"
-          model={[
-            {
-              at: 0,
-              rz: -18,
-              ry: -30,
-              rx: 8,
-              scale: 1,
-              sm: {
-                scale: 0.85,
-              },
-            },
-            {
-              at: 0.6,
-              free: 1,
-              rz: -6,
-              ry: 60,
-              rx: 4,
-              scale: 0.75,
-              sm: {
-                free: 0,
-                scale: 0.85,
-              },
-            },
-          ]}
+          videoSrc="https://cdn.shopify.com/videos/c/vp/aa607935e4544e05995e07dce216aef5/aa607935e4544e05995e07dce216aef5.HD-720p-1.6Mbps-105487178.mp4"
+          videoPoster="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png"
         />
       </div>
 
@@ -119,7 +82,7 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutTiltedReels" data-webild-section-id="AboutTiltedReels-1" data-section="about">
         <AboutTiltedReels
-          media="model"
+          media="image"
           title="Our Story"
           accent="Started in Wisconsin."
           statement="Two friends from a small town in Wisconsin who love giving gifts started Get Wrapped."
@@ -142,16 +105,7 @@ export default function HomePage() {
             text: "Shop Collection",
             href: "#product",
           }}
-          model={{
-            rz: 6,
-            ry: 160,
-            scale: 0.72,
-            y: -0.35,
-            sm: {
-              y: 0,
-              scale: 0.85,
-            },
-          }}
+          productImageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png"
           productImageAlt="Cloud Bubble Plush Throw"
         />
       </div>
@@ -161,15 +115,6 @@ export default function HomePage() {
           media="image"
           title="Common Questions"
           accent="Everything to know."
-          model={{
-            rz: 10,
-            ry: 700,
-            rx: -6,
-            scale: 0.56,
-            sm: {
-              scale: 0.62,
-            },
-          }}
         />
       </div>
 
@@ -200,14 +145,6 @@ export default function HomePage() {
           button={{
             text: "Get First Dibs",
             href: "#",
-          }}
-          model={{
-            rz: -6,
-            ry: 760,
-            scale: 0.9,
-            sm: {
-              scale: 0.85,
-            },
           }}
           successText="You're on the waitlist! We'll notify you on Dec 29."
           sendingText="Reserving your spot..."
