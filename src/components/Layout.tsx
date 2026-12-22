@@ -107,7 +107,7 @@ export default function Layout() {
             text: "Back to top",
             href: "#hero"
           }}
-          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png"
+          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=1"
           imageAlt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
           model={{
             at: 0,
