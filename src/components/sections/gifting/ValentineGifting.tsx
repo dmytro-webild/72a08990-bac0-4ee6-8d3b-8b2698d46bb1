@@ -67,7 +67,7 @@ export default function ValentineGifting({
                 <Gift className="size-5 text-accent shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-semibold text-foreground">
-                    Now open · Buy 2, shipping's on us (US)
+                    {launched ? "Now open · Buy 2, shipping's on us (US)" : "Doors open December 29 · Join the waitlist for first dibs"}
                   </h4>
                   <p className="text-xs text-muted-foreground">Get first dibs on Blush, Ivory, Oat, Camel, Grey, and Coral.</p>
                 </div>

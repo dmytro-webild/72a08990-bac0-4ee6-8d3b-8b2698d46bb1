@@ -36,7 +36,7 @@ type ContactPanelFormProps = {
 
 const ContactPanelForm = ({
   title = "Join the Waitlist",
-  accent = "Now open · Buy 2, shipping's on us (US)",
+  accent = "Doors open December 29 · Join the waitlist for first dibs",
   fields = [
     { name: "email", label: "Email Address", type: "email", placeholder: "you@email.com", required: true },
     { name: "name", label: "Name (optional)", placeholder: "Enter your full name" },
