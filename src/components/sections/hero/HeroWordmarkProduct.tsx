@@ -238,8 +238,8 @@ const HeroWordmarkProduct = ({
         </motion.div>
 
         {items.length > 0 && (
-          <div className="relative z-20 mx-auto w-[var(--container)] mt-[clamp(2.5rem,5vw,4rem)] mb-[clamp(1.5rem,3vw,2.5rem)]">
-            <ul className="flex flex-row items-start justify-center gap-[16px] sm:gap-[24px] w-full">
+          <div className="relative z-20 mx-auto w-full max-w-[var(--container)] px-3 mt-[clamp(2.5rem,5vw,4rem)] mb-[clamp(1.5rem,3vw,2.5rem)]">
+            <ul className="flex flex-row items-start justify-center gap-[8px] sm:gap-[24px] w-full">
               {items.map((item, i) => {
                 const isCenter = i === 1 || (items.length !== 3 && i === Math.floor(items.length / 2));
                 const rawValue = item.value;
@@ -260,30 +260,30 @@ const HeroWordmarkProduct = ({
                       className={cn(
                         "flex flex-col items-center justify-center text-center select-none overflow-hidden rounded-full bg-background/90 backdrop-blur-md text-foreground border border-border/60 shadow-2xl",
                         isCenter
-                          ? "w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] p-[12px] sm:p-[20px]"
-                          : "w-[104px] h-[104px] sm:w-[140px] sm:h-[140px] p-[8px] sm:p-[20px] -mt-[28px]"
+                          ? "w-[128px] h-[128px] sm:w-[200px] sm:h-[200px] p-[6px] sm:p-[20px]"
+                          : "w-[92px] h-[92px] sm:w-[140px] sm:h-[140px] p-[4px] sm:p-[20px] -mt-[16px] sm:-mt-[28px]"
                       )}
                     >
                       {isCenter ? (
                         <>
-                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-[clamp(26px,3vw,36px)]">
+                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-[24px] sm:text-[clamp(26px,3vw,36px)]">
                             {formattedValue}
                           </span>
                           {item.unit && (
-                            <span className="text-[14px] font-sans font-medium uppercase tracking-wider opacity-80 mt-1 leading-none">
+                            <span className="text-[10px] sm:text-[14px] font-sans font-medium uppercase tracking-wider opacity-80 mt-0.5 sm:mt-1 leading-none">
                               {item.unit}
                             </span>
                           )}
-                          <span className="text-[12px] font-[family-name:var(--font-heading)] font-medium leading-tight tracking-tight text-foreground/90 mt-1 max-w-[90%]">
+                          <span className="text-[10px] sm:text-[12px] font-[family-name:var(--font-heading)] font-medium leading-tight tracking-tight text-foreground/90 mt-0.5 sm:mt-1 max-w-[90%]">
                             {item.title}
                           </span>
                         </>
                       ) : (
                         <>
-                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-[clamp(26px,3vw,34px)]">
+                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-[22px] sm:text-[clamp(26px,3vw,34px)]">
                             {formattedValue}
                           </span>
-                          <span className="text-[11px] sm:text-[12px] font-[family-name:var(--font-heading)] font-medium leading-tight tracking-tight text-foreground/90 mt-1 max-w-[90%]">
+                          <span className="text-[10px] sm:text-[12px] font-[family-name:var(--font-heading)] font-medium leading-tight tracking-tight text-foreground/90 mt-0.5 sm:mt-1 max-w-[90%]">
                             {item.title}
                           </span>
                         </>
