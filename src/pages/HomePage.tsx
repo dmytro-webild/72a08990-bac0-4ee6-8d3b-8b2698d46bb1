@@ -112,7 +112,7 @@ export default function HomePage() {
           title="The Ultimate Valentine's Gift"
           accent="Wrapped in Softness."
           description="Give the gift of cozy warmth with our Cloud Bubble Plush Throw in romantic Blush or any of our six signature shades. Order by January 20 for delivery by February 14."
-          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png"
+          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png?_wi=2"
           imageAlt="Get Wrapped Blush Cloud Bubble Plush Blanket as Valentine's gift"
         />
       </div>
@@ -126,15 +126,15 @@ export default function HomePage() {
           description="We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort."
           reels={[
             {
-              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=3",
               imageAlt: "All six colors of Get Wrapped Cloud Bubble Plush Throw stacked",
             },
             {
-              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png?_wi=3",
               imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed",
             },
             {
-              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
+              imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=3",
               imageAlt: "Camel Cloud Bubble throw on chair",
             },
           ]}
