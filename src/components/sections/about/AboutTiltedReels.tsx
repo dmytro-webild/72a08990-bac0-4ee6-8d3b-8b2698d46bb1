@@ -42,9 +42,9 @@ const AboutTiltedReels = ({
   statement = "Two friends from a small town in Wisconsin who love giving gifts started Get Wrapped.",
   description = "We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort.",
   reels = [
-    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png", imageAlt: "All six colors of Get Wrapped Cloud Bubble Plush Throw stacked" },
-    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png", imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed" },
-    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png", imageAlt: "Camel Cloud Bubble throw on chair" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=2", imageAlt: "All six colors of Get Wrapped Cloud Bubble Plush Throw stacked" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png?_wi=1", imageAlt: "Get Wrapped Cloud Bubble Plush Throw in Oat on a bed" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png?_wi=1", imageAlt: "Camel Cloud Bubble throw on chair" },
   ],
   primaryButton = { text: "Shop Collection", href: "#product" },
   model,
