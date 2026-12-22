@@ -8,6 +8,7 @@ import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import Media from "@/components/kit/Media";
 import { CompactCountdown } from "@/components/ui/Countdown";
+import { isLaunched, getShopifyCartUrl } from "@/utils/isLaunched";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -83,6 +84,7 @@ export default function ProductColorPicker({
 }: ProductColorPickerProps) {
   const [selectedColor, setSelectedColor] = useState<ColorOption>(COLORS[0]);
   const kit = useKitMotion();
+  const launched = isLaunched();
 
   const updateFormColor = (colorName: string) => {
     const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
@@ -178,6 +180,9 @@ export default function ProductColorPicker({
                       onClick={() => {
                         setSelectedColor(color);
                         updateFormColor(color.name);
+                        if (typeof window !== "undefined") {
+                          window.dispatchEvent(new CustomEvent("wrapped:colorSelect", { detail: color.id }));
+                        }
                       }}
                       aria-label={`Select ${color.name} color`}
                       className={cn(
@@ -228,19 +233,38 @@ export default function ProductColorPicker({
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <ShieldCheck className="size-4 text-accent shrink-0" />
-                <span><strong className="text-foreground">Doors open December 29</strong> · Join the waitlist for first dibs</span>
+                {launched ? (
+                  <span><strong className="text-foreground">Now open</strong> · Buy 2, shipping's on us (US)</span>
+                ) : (
+                  <span><strong className="text-foreground">Doors open December 29</strong> · Join the waitlist for first dibs</span>
+                )}
               </div>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-col gap-3 pt-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <MoreArrowPill
-                  text={`Join the Waitlist — ${price} at launch`}
-                  href="#contact"
-                  onClick={() => updateFormColor(selectedColor.name)}
-                />
-              </div>
+              {launched ? (
+                <>
+                  <MoreArrowPill
+                    text={`Buy now — ${price}`}
+                    href={getShopifyCartUrl(selectedColor.id, 1)}
+                  />
+                  <a
+                    href={getShopifyCartUrl(selectedColor.id, 2)}
+                    className="inline-flex h-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-full border-2 border-foreground/80 px-6 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold text-foreground hover:bg-foreground hover:text-background transition-colors w-fit"
+                  >
+                    Buy 2, shipping's on us
+                  </a>
+                </>
+              ) : (
+                <div className="flex flex-wrap items-center gap-4">
+                  <MoreArrowPill
+                    text={`Join the Waitlist — ${price} at launch`}
+                    href="#contact"
+                    onClick={() => updateFormColor(selectedColor.name)}
+                  />
+                </div>
+              )}
 
               {/* Trust Row */}
               <p className="text-xs text-muted-foreground font-medium pt-1">

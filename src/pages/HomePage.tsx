@@ -123,7 +123,7 @@ export default function HomePage() {
         <ContactPanelForm
           media="image"
           title="Join the Waitlist"
-          accent="Doors open December 29 · Join the waitlist for first dibs"
+          accent="Now open · Buy 2, shipping's on us (US)"
           fields={[
             {
               name: "email",

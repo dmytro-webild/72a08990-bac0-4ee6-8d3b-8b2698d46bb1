@@ -7,6 +7,7 @@ import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { WaitlistCountdown } from "@/components/ui/Countdown";
+import { isLaunched } from "@/utils/isLaunched";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -35,7 +36,7 @@ type ContactPanelFormProps = {
 
 const ContactPanelForm = ({
   title = "Join the Waitlist",
-  accent = "Doors open December 29 · Join the waitlist for first dibs",
+  accent = "Now open · Buy 2, shipping's on us (US)",
   fields = [
     { name: "email", label: "Email Address", type: "email", placeholder: "you@email.com", required: true },
     { name: "name", label: "Name (optional)", placeholder: "Enter your full name" },
@@ -54,6 +55,11 @@ const ContactPanelForm = ({
   const reduce = useReducedMotion();
   const { ease, base, slow } = useKitMotion();
   const form = useSiteForm();
+  const launched = isLaunched();
+
+  const displayTitle = launched ? "Stay in the loop" : title;
+  const displayAccent = launched ? "New colors, gift drops and cozy news. No spam." : accent;
+  const displayButtonText = launched ? "Sign me up" : (button?.text ?? "Get First Dibs");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -74,12 +80,12 @@ const ContactPanelForm = ({
   };
 
   return (
-    <section id="contact" aria-label={ariaLabel ?? `${title} ${accent}`.trim()} {...modelChapter(isModel ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section id="contact" aria-label={ariaLabel ?? `${displayTitle} ${displayAccent}`.trim()} {...modelChapter(isModel ? model : undefined)} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className={cn("mx-auto grid w-[var(--container)] items-stretch gap-[var(--gap)]", isModel && "lg:grid-cols-2")}>
         <div className={cn("flex flex-col gap-[clamp(1.5rem,3vw,3rem)] lg:py-[clamp(1rem,3vw,2.5rem)]", !isModel && "lg:grid lg:grid-cols-2 lg:items-start lg:gap-[var(--gap)] lg:py-0")}>
-          <MoreTwoTone title={title} accent={accent} className="max-w-[12em]" />
+          <MoreTwoTone title={displayTitle} accent={displayAccent} className="max-w-[12em]" />
           <div className="flex flex-col">
-            <WaitlistCountdown />
+            {!launched && <WaitlistCountdown />}
             <form onSubmit={handleSubmit} className="flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)]">
             {form.honeypot}
             {fields.map((field, index) => (
@@ -134,7 +140,7 @@ const ContactPanelForm = ({
                 transition={{ duration: slow * 0.7, ease, delay: fields.length * 0.05 }}
                 className="pt-[0.5rem]"
               >
-                <MoreArrowPill text={form.sending ? sendingText : form.sent ? "You're on the list!" : button.text} type="submit" />
+                <MoreArrowPill text={form.sending ? sendingText : form.sent ? "You're signed up!" : displayButtonText} type="submit" />
               </motion.div>
             )}
           </form>
