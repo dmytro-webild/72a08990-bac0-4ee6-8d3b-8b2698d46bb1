@@ -30,14 +30,14 @@ export default function HomePage() {
       />
 
       <LoaderWordmarkRise
-        brand="WRAPPED"
+        brand="Get Wrapped"
         introDelay={1.6}
       />
 
       <div id="hero" data-webild-section="HeroWordmarkProduct" data-webild-section-id="HeroWordmarkProduct-1" data-section="hero">
         <HeroWordmarkProduct
           media="model"
-          brand="WRAPPED"
+          brand="Get Wrapped"
           title="PURE LUXURY COMFORT"
           description="Discover our collection of premium, artisanal blankets designed to redefine your relaxation experience."
           primaryButton={{
@@ -93,7 +93,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutTiltedReels" data-webild-section-id="AboutTiltedReels-1" data-section="about">
         <AboutTiltedReels
           media="model"
-          title="Wrapped in Excellence"
+          title="Get Wrapped in Excellence"
           accent="Heritage Weaving."
           statement="We blend traditional weaving with contemporary luxury to craft the softest, most durable blankets."
           description="Every blanket combines 100% premium performance microfiber with high-density plush weaving to create ultra-soft, long-lasting comfort tailored for every season."
@@ -141,7 +141,7 @@ export default function HomePage() {
           title="Designed for Moments"
           accent="Pure Artisan Quality"
           benefitsLabel="Features"
-          name="WRAPPED"
+          name="Get Wrapped"
           otherLabel="Mass Blankets"
           items={[
             {
