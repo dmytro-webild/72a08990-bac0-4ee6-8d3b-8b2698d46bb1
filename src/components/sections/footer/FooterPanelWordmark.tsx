@@ -45,8 +45,8 @@ const ICONS: Partial<Record<SocialPlatform, string>> = {
 
 const FooterPanelWordmark = ({
   title = "Cloud Softness Designed to Share",
-  imageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png",
-  imageAlt = "Get Wrapped Cloud Bubble Plush Throws in six signature colors",
+  imageSrc = "https://img.b2bpic.net/free-photo/set-decorative-pillows-scandinavian-minimalist-style_169016-11174.jpg",
+  imageAlt = "A set of decorative pillows in a Scandinavian minimalist style.",
   button = { text: "Shop Blankets", href: "#product" },
   brand = "Get Wrapped",
   brandAccent = "Cloud Bubble Throw",
