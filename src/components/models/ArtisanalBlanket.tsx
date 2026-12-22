@@ -6,6 +6,25 @@ type ArtisanalBlanketProps = {
   color?: string;
 };
 
+const BLANKET_IMAGE_URL =
+  "https://storage.googleapis.com/webild/users/user_3Nc9AdklgyigIK3bd5o8H7RCAU9/uploaded-1797574271864-7xybbu86.png";
+
+function useBlanketImageTexture(url: string): THREE.Texture | null {
+  const texture = useMemo(() => {
+    if (typeof window === "undefined") return null;
+    const loader = new THREE.TextureLoader();
+    const tex = loader.load(url, (loaded) => {
+      loaded.colorSpace = THREE.SRGBColorSpace;
+      loaded.wrapS = THREE.ClampToEdgeWrapping;
+      loaded.wrapT = THREE.ClampToEdgeWrapping;
+      loaded.needsUpdate = true;
+    });
+    return tex;
+  }, [url]);
+
+  return texture;
+}
+
 /**
  * Creates 100x high-definition procedural normal and roughness maps for luxury performance microfiber waffle fabric.
  */
@@ -405,6 +424,7 @@ function createTasselsGeometry(baseColorHex: string): THREE.BufferGeometry {
 }
 
 export default function ArtisanalBlanket({ color = "#dccaad" }: ArtisanalBlanketProps) {
+  const imageTexture = useBlanketImageTexture(BLANKET_IMAGE_URL);
   const textures = useMemo(() => createFabricTextures(), []);
   const blanketGeometry = useMemo(() => createBlanketGeometry(color), [color]);
   const tasselsGeometry = useMemo(() => createTasselsGeometry(color), [color]);
@@ -413,14 +433,15 @@ export default function ArtisanalBlanket({ color = "#dccaad" }: ArtisanalBlanket
     () => {
       const material = new THREE.MeshPhysicalMaterial({
         name: "Soft performance microfiber material",
-        color: new THREE.Color(color),
-        roughness: 0.84,
+        color: imageTexture ? new THREE.Color("#ffffff") : new THREE.Color(color),
+        map: imageTexture || undefined,
+        roughness: 0.82,
         metalness: 0.0,
-        sheen: 1.0,
-        sheenRoughness: 0.36,
+        sheen: 0.85,
+        sheenRoughness: 0.35,
         sheenColor: new THREE.Color("#fff7ec"),
         normalMap: textures.normalMap,
-        normalScale: new THREE.Vector2(0.95, 0.95),
+        normalScale: new THREE.Vector2(0.4, 0.4),
         roughnessMap: textures.roughnessMap,
         vertexColors: true,
         side: THREE.FrontSide,
@@ -428,7 +449,7 @@ export default function ArtisanalBlanket({ color = "#dccaad" }: ArtisanalBlanket
 
       const tasselMaterial = new THREE.MeshPhysicalMaterial({
         name: "Tassel fringe material",
-        color: new THREE.Color(color),
+        color: new THREE.Color("#cbb191"),
         roughness: 0.88,
         metalness: 0.0,
         sheen: 0.8,
@@ -445,7 +466,7 @@ export default function ArtisanalBlanket({ color = "#dccaad" }: ArtisanalBlanket
         tasselMaterial,
       };
     },
-    [color, textures, blanketGeometry, tasselsGeometry],
+    [color, textures, blanketGeometry, tasselsGeometry, imageTexture],
   );
 
   return (
