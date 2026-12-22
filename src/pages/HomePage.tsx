@@ -18,12 +18,12 @@ export default function HomePage() {
       />
 
       <ModelStage
-        model={<ArtisanalBlanket color="#dccaad" />}
+        model={<ArtisanalBlanket color="#CDB59A" />}
         finishes={{
           "Soft performance microfiber material": {
-            color: "#dccaad",
-            metalness: 0.02,
-            roughness: 0.82
+            color: "#CDB59A",
+            metalness: 0.0,
+            roughness: 0.86
           }
         }}
         scale={1.1}
