@@ -14,16 +14,24 @@ export default function Layout() {
               href: "#product"
             },
             {
-              name: "Craftsmanship",
+              name: "Texture",
+              href: "#texture"
+            },
+            {
+              name: "Valentine's",
+              href: "#gift"
+            },
+            {
+              name: "Our Story",
               href: "#about"
             },
             {
-              name: "Reviews",
-              href: "#testimonial"
+              name: "FAQ",
+              href: "#faq"
             }
           ]}
           primaryButton={{
-            text: "Explore Collection",
+            text: "Shop Throw",
             href: "#product"
           }}
           socials={[
@@ -43,29 +51,37 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterPanelWordmark
-          title="Tactile Luxury, Crafted for Daily Comfort"
+          title="Cloud Softness Designed to Share"
           button={{
             text: "Shop Collection",
             href: "https://getwrapped-store.myshopify.com"
           }}
           brand="Get Wrapped"
-          brandAccent="Artisanal Blankets"
+          brandAccent="Cloud Bubble Throw"
           wordmark="Get Wrapped"
           links={[
             {
-              text: "All Blankets",
+              text: "Cloud Collection",
               href: "#product"
             },
             {
-              text: "About Get Wrapped",
+              text: "Texture Close-Up",
+              href: "#texture"
+            },
+            {
+              text: "Valentine's Gifting",
+              href: "#gift"
+            },
+            {
+              text: "Our Story",
               href: "#about"
             },
             {
-              text: "Customer Reviews",
-              href: "#testimonial"
+              text: "FAQ",
+              href: "#faq"
             },
             {
-              text: "Contact Support",
+              text: "Join Waitlist",
               href: "#contact"
             }
           ]}
@@ -91,8 +107,8 @@ export default function Layout() {
             text: "Back to top",
             href: "#hero"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/young-beautiful-woman-posing-wrapping-up-grey-cloth_176420-1553.jpg"
-          imageAlt="Signature artisanal blanket draped in a minimalist modern space"
+          imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png"
+          imageAlt="Get Wrapped Cloud Bubble Plush Throws in six signature colors"
           model={{
             at: 0,
             rz: 0,

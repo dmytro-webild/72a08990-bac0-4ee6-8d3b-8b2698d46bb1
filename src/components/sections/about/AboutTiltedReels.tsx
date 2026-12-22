@@ -36,28 +36,21 @@ const SLOTS = [
   { rest: -3, speed: 0, place: "left-[24%] top-0 z-20 w-[74%] aspect-[2/3] lg:left-[41%] lg:top-0 lg:w-[55%]", strength: 0.12 },
 ];
 
-const Star = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true" className="size-[1.1em]" fill="currentColor">
-    <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z" />
-  </svg>
-);
-
 const AboutTiltedReels = ({
-  title = "You deserve the best. You deserve more:",
-  accent = "Iced Matcha Latte.",
-  statement = "We make good nutrition simple and easy to enjoy, so you feel better, train better and like every sip of the day.",
-  description = "Loved by thousands of regulars, every serving is made with real ceremonial matcha, clean whey protein and nothing you cannot pronounce. Creamy, cold and properly filling.",
+  title = "Our Story",
+  accent = "Started in Wisconsin.",
+  statement = "Two friends from a small town in Wisconsin who love giving gifts started Get Wrapped.",
+  description = "We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort.",
   reels = [
-    { imageSrc: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Smiling woman" },
-    { imageSrc: "https://images.pexels.com/photos/1267697/pexels-photo-1267697.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Friends outdoors" },
-    { imageSrc: "https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Friends sharing a meal" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png", imageAlt: "Six signature colors stack preview" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-oat-bed.png", imageAlt: "Oat Cloud Bubble throw on bed" },
+    { imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png", imageAlt: "Camel Cloud Bubble throw on chair" },
   ],
-  primaryButton = { text: "Buy now", href: "#" },
-  reviews = { text: "3,158 reviews", href: "#reviews" },
+  primaryButton = { text: "Shop Collection", href: "#product" },
   model,
   media = "model",
-  productImageSrc = "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&w=1200",
-  productImageAlt = "A glass object on a plain table",
+  productImageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
+  productImageAlt = "Cloud Bubble Plush Throw",
   ariaLabel,
   className,
 }: AboutTiltedReelsProps) => {
@@ -130,21 +123,12 @@ const AboutTiltedReels = ({
                 {description}
               </motion.p>
             )}
-            {(primaryButton || reviews) && (
+            {primaryButton && (
               <motion.div {...rise(0.26)} className="flex flex-wrap items-center gap-x-[clamp(1.25rem,2.2vw,1.9rem)] gap-y-4 pt-[clamp(0.75rem,1.4vw,1.25rem)]">
-                {primaryButton && <MoreArrowPill text={primaryButton.text} href={primaryButton.href} />}
-                {reviews && (
-                  <div className="flex flex-wrap items-center gap-x-[0.6rem] gap-y-1">
-                    <div aria-hidden="true" className="flex gap-[2px] text-[length:var(--text-small)] text-foreground">
-                      {[0, 1, 2, 3, 4].map((star) => (
-                        <Star key={star} />
-                      ))}
-                    </div>
-                    <a href={reviews.href} className="whitespace-nowrap text-[length:var(--text-small)] leading-none underline underline-offset-4">
-                      {reviews.text}
-                    </a>
-                  </div>
-                )}
+                <MoreArrowPill text={primaryButton.text} href={primaryButton.href} />
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-3 py-1 rounded-full bg-secondary/60">
+                  Wisconsin Crafted Idea
+                </span>
               </motion.div>
             )}
           </div>

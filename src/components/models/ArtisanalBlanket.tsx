@@ -7,8 +7,8 @@ type ArtisanalBlanketProps = {
 };
 
 /**
- * Creates high-definition procedural normal and roughness maps for soft faux-fur plush throw
- * covered in small, evenly spaced, puffy rounded bubbles (12x16 grid).
+ * Creates high-definition procedural normal and roughness maps for a fuzzy, soft faux-fur plush throw
+ * covered in small, puffy rounded bubbles (12x16 grid) with fine fluffy fur micro-texture.
  */
 function createFabricTextures(): {
   normalMap: THREE.CanvasTexture;
@@ -41,16 +41,17 @@ function createFabricTextures(): {
       const cx = (x % cellW) / cellW;
       const dx = (cx - 0.5) * 2;
 
-      // Squircle distance metric for rounded pillow squares
+      // Smooth squircle distance metric for rounder, puffier pillow squares
       const dist4 = Math.pow(dx, 4) + Math.pow(dy, 4);
       const r = Math.sqrt(Math.min(1.0, Math.max(0, dist4)));
-      const puff = Math.pow(Math.cos(r * Math.PI * 0.5), 1.5);
+      const puff = Math.pow(Math.cos(r * Math.PI * 0.5), 1.6);
 
-      // Fine fuzzy faux-fur micro-texture
-      const fuzz1 = Math.sin(x * 1.8 + y * 1.2) * Math.cos(x * 1.1 - y * 2.1) * 0.025;
-      const fuzz2 = Math.sin(x * 4.2 - y * 3.7) * 0.012;
+      // Fine fluffy fur micro-texture for soft fuzzy edges
+      const fur1 = Math.sin(x * 2.4 + y * 1.8) * Math.cos(x * 1.5 - y * 2.7) * 0.035;
+      const fur2 = Math.sin(x * 5.8 - y * 4.3) * 0.018;
+      const fur3 = (Math.random() - 0.5) * 0.015;
 
-      const totalH = Math.max(0, Math.min(1, puff * 0.88 + fuzz1 + fuzz2 + 0.05));
+      const totalH = Math.max(0, Math.min(1, puff * 0.85 + fur1 + fur2 + fur3 + 0.05));
       heights[y * size + x] = totalH;
     }
   }
@@ -69,7 +70,7 @@ function createFabricTextures(): {
   const roughImg = roughCtx.createImageData(size, size);
   const rData = roughImg.data;
 
-  const normalStrength = 5.5;
+  const normalStrength = 6.2;
 
   for (let y = 0; y < size; y++) {
     const yPrev = (y - 1 + size) % size;
@@ -100,12 +101,10 @@ function createFabricTextures(): {
       nData[idx + 2] = Math.floor(nz * 255);
       nData[idx + 3] = 255;
 
-      const hVal = heights[y * size + x];
-      // Soft matte plush roughness: tops slightly smoother (0.87), valleys slightly rougher (0.95)
-      const roughness = Math.floor((0.87 + (1 - hVal) * 0.08) * 255);
-      rData[idx] = roughness;
-      rData[idx + 1] = roughness;
-      rData[idx + 2] = roughness;
+      // Matte fuzzy plush roughness map: roughness 1.0 throughout for non-glossy finish
+      rData[idx] = 255;
+      rData[idx + 1] = 255;
+      rData[idx + 2] = 255;
       rData[idx + 3] = 255;
     }
   }
@@ -129,11 +128,11 @@ function createFabricTextures(): {
 }
 
 /**
- * Creates 3D organic plush blanket geometry draped in soft folds over a chair:
- * 12x16 3D vertex bubble displacement grid, soft rolled hem edges, and complete 3D volume.
+ * Creates 3D organic plush blanket geometry draped in 2-3 big soft rounded folds over a chair:
+ * 12x16 3D vertex bubble displacement grid with deeper soft valleys and thicker volume.
  */
 function createBlanketGeometry(baseColorHex: string): THREE.BufferGeometry {
-  const width = 2.8;
+  const width = 2.85;
   const gridX = 140;
   const gridY = 180;
   const numVertsPerFace = (gridX + 1) * (gridY + 1);
@@ -165,14 +164,13 @@ function createBlanketGeometry(baseColorHex: string): THREE.BufferGeometry {
       z = 0.17 + t * 0.58;
     }
 
-    // 2-3 big soft organic folds across width and drape
-    const fold1 = Math.sin(u * Math.PI * 3.2 + v * 0.6) * 0.22;
-    const fold2 = Math.sin(u * Math.PI * 6.4 - v * 1.2) * 0.06;
-    const fold3 = Math.cos(u * Math.PI * 4.0 + v * 2.0) * 0.04;
-    const xShift = Math.sin(u * Math.PI * 2.2 + v * 1.2) * 0.04;
+    // 2-3 big soft rounded folds across width and drape (smooth sine curves)
+    const fold1 = Math.sin(u * Math.PI * 2.2 + v * 0.4) * 0.28;
+    const fold2 = Math.cos(u * Math.PI * 3.6 - v * 0.8) * 0.12;
+    const xShift = Math.sin(u * Math.PI * 1.8 + v * 0.8) * 0.03;
 
     const x = x0 + xShift;
-    z += fold1 + fold2 + fold3;
+    z += fold1 + fold2;
 
     // 3D Puffy Rounded Bubble Grid (12 x 16 pillow squares across blanket)
     const numPuffsX = 12;
@@ -184,9 +182,9 @@ function createBlanketGeometry(baseColorHex: string): THREE.BufferGeometry {
     const dV = (cellV - 0.5) * 2;
     const dist4 = Math.pow(dU, 4) + Math.pow(dV, 4);
     const r = Math.sqrt(Math.min(1.0, Math.max(0, dist4)));
-    const puffProfile = Math.pow(Math.cos(r * Math.PI * 0.5), 1.5);
+    const puffProfile = Math.pow(Math.cos(r * Math.PI * 0.5), 1.6);
 
-    const puffHeight = 0.048;
+    const puffHeight = 0.075;
     const puffDisp = puffProfile * puffHeight;
 
     // Soft rolled edges around all 4 sides (NO tassels, NO fringe)
@@ -199,18 +197,18 @@ function createBlanketGeometry(baseColorHex: string): THREE.BufferGeometry {
     if (edgeDist < 0.05) {
       const t = edgeDist / 0.05;
       borderEffect = Math.sin(t * Math.PI * 0.5);
-      hemDisp = Math.sin(t * Math.PI) * 0.035;
+      hemDisp = Math.sin(t * Math.PI) * 0.04;
     }
 
     const netPuff = puffDisp * borderEffect + hemDisp;
-    const thickness = 0.042;
+    const thickness = 0.075; // Thicker plush blanket feel
     const normalZ = isBack ? -1 : 1;
     const totalZ = z + netPuff * normalZ + (isBack ? -thickness : thickness * 0.5);
 
-    // Subtle ambient occlusion for depth shading
-    const foldCurvature = Math.abs(fold1 * 1.4) + Math.abs(fold2 * 1.0);
-    const bubbleGroove = 1 - puffProfile * 0.18;
-    const aoFactor = Math.max(0.76, Math.min(1.0, (1.0 - foldCurvature * 0.25) * bubbleGroove));
+    // Soft ambient shading in deep valleys for 3D depth
+    const foldCurvature = Math.abs(fold1 * 1.2);
+    const bubbleGroove = 0.84 + puffProfile * 0.16;
+    const aoFactor = Math.max(0.78, Math.min(1.0, (1.0 - foldCurvature * 0.2) * bubbleGroove));
 
     return { pos: [x, y, totalZ], ao: aoFactor };
   };
@@ -315,7 +313,7 @@ function createBlanketGeometry(baseColorHex: string): THREE.BufferGeometry {
   return geometry;
 }
 
-export default function ArtisanalBlanket({ color = "#C8A882" }: ArtisanalBlanketProps) {
+export default function ArtisanalBlanket({ color = "#CDAE8A" }: ArtisanalBlanketProps) {
   const textures = useMemo(() => createFabricTextures(), []);
   const blanketGeometry = useMemo(() => createBlanketGeometry(color), [color]);
 
@@ -324,13 +322,14 @@ export default function ArtisanalBlanket({ color = "#C8A882" }: ArtisanalBlanket
       const material = new THREE.MeshPhysicalMaterial({
         name: "Soft performance microfiber material",
         color: new THREE.Color(color),
-        roughness: 0.9,
+        roughness: 1.0,
         metalness: 0.0,
-        sheen: 0.6,
-        sheenRoughness: 0.4,
-        sheenColor: new THREE.Color("#FFF8F0"),
+        clearcoat: 0,
+        sheen: 0.9,
+        sheenRoughness: 0.5,
+        sheenColor: new THREE.Color("#FAF4EC"),
         normalMap: textures.normalMap,
-        normalScale: new THREE.Vector2(0.85, 0.85),
+        normalScale: new THREE.Vector2(1.1, 1.1),
         roughnessMap: textures.roughnessMap,
         vertexColors: true,
         side: THREE.FrontSide,
@@ -346,11 +345,11 @@ export default function ArtisanalBlanket({ color = "#C8A882" }: ArtisanalBlanket
 
   return (
     <group name="artisanal-blanket">
-      {/* Soft warm key light plus fill so bubbles read clearly with soft shadows */}
+      {/* Soft warm key light plus fill so fluffy bubbles read clearly with soft shadows */}
       <directionalLight position={[6, 8, 7]} intensity={1.5} color="#FFF5E6" />
       <directionalLight position={[-6, -2, -4]} intensity={0.7} color="#EAE2D8" />
       <directionalLight position={[0, 5, -5]} intensity={0.5} color="#FFF0E0" />
-      <ambientLight intensity={0.65} color="#FFF6EE" />
+      <ambientLight intensity={0.7} color="#FFF6EE" />
 
       <group name="part-blanket">
         <mesh name="blanket-body" geometry={parts.blanket} material={parts.material} />

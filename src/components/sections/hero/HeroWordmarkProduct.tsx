@@ -79,21 +79,21 @@ const CurvedMarquee = ({ text }: { text: string }) => {
 };
 
 const HeroWordmarkProduct = ({
-  brand = "Verde",
-  title = "Matcha meets protein",
-  description = "A creamy iced latte with real ceremonial matcha and 20 g of protein in every glass.",
-  primaryButton = { text: "Shop now", href: "#pricing" },
+  brand = "Get Wrapped",
+  title = "CLOUD BUBBLE PLUSH THROW",
+  description = "100% polyester premium microfiber throw with signature puffy cloud bubbles. 150 x 200 cm of pure durable softness.",
+  primaryButton = { text: "Shop Collection", href: "#product" },
   items = [
-    { value: "20", unit: "g", title: "of protein" },
-    { value: "95", unit: "%", title: "less sugar" },
-    { value: "85", unit: "mg", title: "of caffeine" },
+    { value: "100", unit: "%", title: "premium microfiber" },
+    { value: "150x200", unit: "cm", title: "big enough to share" },
+    { value: "100", unit: "%", title: "durable softness" },
   ],
-  marquee = "It's a match",
+  marquee = "GET WRAPPED IN SOFTNESS",
   introDelay = 0,
   model,
   media = "model",
-  productImageSrc = "https://images.pexels.com/photos/6767787/pexels-photo-6767787.jpeg?auto=compress&w=1200",
-  productImageAlt = "Two bottles beside a stone in soft sunlight",
+  productImageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-camel-chair.png",
+  productImageAlt = "Get Wrapped Cloud Bubble Plush Throw in Camel",
   ariaLabel,
   className,
 }: HeroWordmarkProductProps) => {
