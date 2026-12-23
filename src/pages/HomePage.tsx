@@ -86,7 +86,7 @@ export default function HomePage() {
           media="image"
           title="Our Story"
           accent="Started in Wisconsin."
-          statement="Two friends from a small town in Wisconsin who love giving gifts started Get Wrapped."
+          statement="Three friends from a small town in Wisconsin who love giving gifts started Get Wrapped."
           description="We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort."
           reels={[
             {
