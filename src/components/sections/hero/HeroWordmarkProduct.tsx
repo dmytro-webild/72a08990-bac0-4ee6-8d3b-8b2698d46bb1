@@ -56,9 +56,9 @@ const CurvedMarquee = ({ text }: { text: string }) => {
   const repeats = unit > 0 ? Math.ceil(2400 / unit) + 2 : 12;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none relative mt-[clamp(2.5rem,6vw,4rem)] w-full">
+    <div aria-hidden="true" className="pointer-events-none relative mt-[clamp(2.5rem,6vw,4rem)] -mb-px w-full">
       <svg viewBox="0 0 1440 442" fill="none" className="block w-full overflow-visible">
-        <path d={`${BAND}V442H-71Z`} fill="var(--background)" />
+        <path d={`${BAND}V460H-71Z`} fill="var(--background)" />
         <path id={`${id}-band`} d={BAND} stroke="var(--tint-2)" strokeWidth="160" />
         <text ref={measureRef} className="invisible font-[family-name:var(--font-heading)] font-semibold uppercase tracking-[-0.02em]" fontSize={110}>
           {phrase}
@@ -128,12 +128,12 @@ const HeroWordmarkProduct = ({
       id="hero"
       aria-label={ariaLabel ?? brand}
       className={cn(
-        "relative flex min-h-svh flex-col justify-between overflow-hidden pt-[clamp(6.5rem,16vw,8.5rem)] text-foreground lg:min-h-[max(100svh,44rem)]",
+        "relative flex min-h-svh flex-col justify-between overflow-hidden bg-background pt-[clamp(6.5rem,16vw,8.5rem)] text-foreground lg:min-h-[max(100svh,44rem)]",
         className,
       )}
     >
       {/* Full-screen Background Video & Fallback Poster Image */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      <div className={cn("absolute inset-x-0 top-0 pointer-events-none overflow-hidden z-0", marquee ? "bottom-[2px]" : "bottom-0")}>
         <img
           src={videoPoster}
           alt="Close-up hand pressing Cloud Bubble plush texture fallback"
@@ -161,7 +161,7 @@ const HeroWordmarkProduct = ({
       {/* Soft dark-to-transparent overlay (rgba(30,19,14,0.45) at bottom fading to 0.15 at top) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className={cn("pointer-events-none absolute inset-x-0 top-0 z-[1]", marquee ? "bottom-[2px]" : "bottom-0")}
         style={{
           background: "linear-gradient(to top, rgba(30,19,14,0.45) 0%, rgba(30,19,14,0.15) 100%)",
         }}
