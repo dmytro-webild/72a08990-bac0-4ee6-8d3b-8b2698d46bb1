@@ -1,8 +1,42 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarPillLinks from "@/components/navbars/NavbarPillLinks";
 import FooterPanelWordmark from "@/components/sections/footer/FooterPanelWordmark";
 
 export default function Layout() {
+  const { pathname, hash } = useLocation();
+  const isHome = pathname === "/";
+  const homePrefix = isHome ? "" : "/";
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    const targetId = hash.slice(1);
+    let cancelled = false;
+    let attempts = 0;
+
+    const scrollToTarget = () => {
+      if (cancelled) return;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (attempts < 20) {
+        attempts += 1;
+        window.setTimeout(scrollToTarget, 60);
+      }
+    };
+
+    scrollToTarget();
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, hash]);
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="grain">
       <header data-webild-section="Header">
@@ -11,28 +45,28 @@ export default function Layout() {
           navItems={[
             {
               name: "Collection",
-              href: "#product"
+              href: `${homePrefix}#product`
             },
             {
               name: "Texture",
-              href: "#texture"
+              href: `${homePrefix}#texture`
             },
             {
               name: "Valentine's",
-              href: "#gift"
+              href: `${homePrefix}#gift`
             },
             {
               name: "Our Story",
-              href: "#about"
+              href: `${homePrefix}#about`
             },
             {
               name: "FAQ",
-              href: "#faq"
+              href: `${homePrefix}#faq`
             }
           ]}
           primaryButton={{
             text: "Shop Throw",
-            href: "#product"
+            href: `${homePrefix}#product`
           }}
           socials={[
             {
@@ -54,7 +88,7 @@ export default function Layout() {
           title="Cloud Softness Designed to Share"
           button={{
             text: "Shop Collection",
-            href: "#product"
+            href: `${homePrefix}#product`
           }}
           brand="Get Wrapped"
           brandAccent="Cloud Bubble Throw"
@@ -62,27 +96,31 @@ export default function Layout() {
           links={[
             {
               text: "Cloud Collection",
-              href: "#product"
+              href: `${homePrefix}#product`
             },
             {
               text: "Texture Close-Up",
-              href: "#texture"
+              href: `${homePrefix}#texture`
             },
             {
               text: "Valentine's Gifting",
-              href: "#gift"
+              href: `${homePrefix}#gift`
             },
             {
               text: "Our Story",
-              href: "#about"
+              href: `${homePrefix}#about`
             },
             {
               text: "FAQ",
-              href: "#faq"
+              href: `${homePrefix}#faq`
             },
             {
               text: "Join Waitlist",
-              href: "#contact"
+              href: `${homePrefix}#contact`
+            },
+            {
+              text: "Shipping Policy",
+              href: "/shipping-policy"
             }
           ]}
           socials={[
@@ -101,7 +139,7 @@ export default function Layout() {
           address="Get Wrapped · 1835 E. Edgewood Dr., Suite 105 - 549, Appleton, WI 54913"
           credit={{
             text: "Back to top",
-            href: "#hero"
+            href: isHome ? "#hero" : "#shipping-policy-top"
           }}
           imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=1"
           imageAlt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
