@@ -121,6 +121,10 @@ export default function Layout() {
             {
               text: "Shipping Policy",
               href: "/shipping-policy"
+            },
+            {
+              text: "Refund Policy",
+              href: "/refund-policy"
             }
           ]}
           socials={[
@@ -139,7 +143,11 @@ export default function Layout() {
           address="Get Wrapped · 1835 E. Edgewood Dr., Suite 105 - 549, Appleton, WI 54913"
           credit={{
             text: "Back to top",
-            href: isHome ? "#hero" : "#shipping-policy-top"
+            href: isHome
+              ? "#hero"
+              : pathname === "/refund-policy"
+                ? "#refund-policy-top"
+                : "#shipping-policy-top"
           }}
           imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=1"
           imageAlt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
