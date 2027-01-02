@@ -77,12 +77,12 @@ const CurvedMarquee = ({ text }: { text: string }) => {
 const HeroWordmarkProduct = ({
   brand = "Get Wrapped",
   title = "CLOUD BUBBLE PLUSH THROW",
-  description = "100% polyester premium microfiber throw with signature puffy cloud bubbles. 150 x 200 cm of pure durable softness.",
+  description = "Cloud-soft bubble plush throw with signature puffy cloud bubbles. 150 x 200 cm of pure softness. Opening soon.",
   primaryButton = { text: "Shop Collection", href: "#product" },
   items = [
-    { value: "100", unit: "%", title: "premium microfiber" },
+    { value: "6", unit: "", title: "signature shades" },
     { value: "150 × 200", unit: "cm", title: "big enough to share" },
-    { value: "100", unit: "%", title: "durable softness" },
+    { value: "Cloud", unit: "", title: "soft bubble plush" },
   ],
   marquee = "GET WRAPPED IN SOFTNESS",
   introDelay = 0,

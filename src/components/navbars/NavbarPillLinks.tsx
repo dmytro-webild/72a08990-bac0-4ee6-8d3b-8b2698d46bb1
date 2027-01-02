@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, Youtube, type LucideIcon } from "lucide-react";
+import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, Youtube } from "lucide-react";
 import { socialName, type SocialPlatform } from "@/components/shared/socialPlatforms";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
@@ -20,7 +20,15 @@ type NavbarPillLinksProps = {
   closeText?: string;
 };
 
-const socialIcons: Partial<Record<SocialPlatform, LucideIcon>> = { instagram: Instagram, linkedin: Linkedin, facebook: Facebook, youtube: Youtube, x: Twitter, github: Github, dribbble: Dribbble, email: Mail };
+type SocialIconComponent = ComponentType<{ className?: string; strokeWidth?: number; "aria-hidden"?: boolean | "true" | "false" }>;
+
+const TikTokIcon: SocialIconComponent = ({ className, "aria-hidden": ariaHidden }) => (
+  <svg viewBox="0 0 24 24" aria-hidden={ariaHidden} className={className} fill="currentColor">
+    <path d="M14.5 2h3a5 5 0 004.5 4.5v3a8 8 0 01-4.5-1.4V15a7 7 0 11-7-7v3.2A3.8 3.8 0 1014.5 15z" />
+  </svg>
+);
+
+const socialIcons: Partial<Record<SocialPlatform, SocialIconComponent>> = { instagram: Instagram, tiktok: TikTokIcon, linkedin: Linkedin, facebook: Facebook, youtube: Youtube, x: Twitter, github: Github, dribbble: Dribbble, email: Mail };
 
 const EASE = [0.19, 1, 0.22, 1] as const;
 

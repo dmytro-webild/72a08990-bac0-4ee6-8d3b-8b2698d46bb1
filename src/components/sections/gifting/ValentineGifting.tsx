@@ -6,7 +6,6 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import Media from "@/components/kit/Media";
-import { isLaunched, getShopifyCartUrl } from "@/utils/isLaunched";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -28,8 +27,6 @@ export default function ValentineGifting({
   className,
 }: ValentineGiftingProps) {
   const kit = useKitMotion();
-  const launched = isLaunched();
-  const blushCartUrl = getShopifyCartUrl("blush", 1);
 
   return (
     <section id="gift" aria-label="Valentine's Gifting" className={cn("relative py-[var(--section-space)] text-foreground bg-background border-t border-border/30", className)}>
@@ -59,7 +56,7 @@ export default function ValentineGifting({
                 <Calendar className="size-5 text-accent shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-semibold text-foreground">Order Deadline: January 20</h4>
-                  <p className="text-xs text-muted-foreground">Order by Jan 20 for delivery by Valentine's Day (Feb 14).</p>
+                  <p className="text-xs text-muted-foreground">Order by January 20 for the best chance of delivery by February 14.</p>
                 </div>
               </div>
 
@@ -67,7 +64,7 @@ export default function ValentineGifting({
                 <Gift className="size-5 text-accent shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-semibold text-foreground">
-                    {launched ? "Now open · Buy 2, shipping's on us (US)" : "Doors open December 29 · Join the waitlist for first dibs"}
+                    Opening soon · Join the waitlist for first dibs
                   </h4>
                   <p className="text-xs text-muted-foreground">Get first dibs on Blush, Ivory, Oat, Camel, Grey, and Coral.</p>
                 </div>
@@ -83,8 +80,8 @@ export default function ValentineGifting({
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <MoreArrowPill text="Shop Blush Throw — $44.99" href={launched ? blushCartUrl : "#product"} />
-              <MoreArrowPill text={launched ? "Buy Blush now" : "Get First Dibs"} href={launched ? blushCartUrl : "#contact"} tone="light" />
+              <MoreArrowPill text="Shop Blush Throw — $44.99" href="#product" />
+              <MoreArrowPill text="Join the Waitlist" href="#contact" tone="light" className="max-w-full" />
             </div>
           </motion.div>
 

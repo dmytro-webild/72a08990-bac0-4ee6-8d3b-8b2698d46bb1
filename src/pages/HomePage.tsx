@@ -23,16 +23,16 @@ export default function HomePage() {
         <HeroWordmarkProduct
           brand="Get Wrapped"
           title="PURE LUXURY COMFORT"
-          description="100% polyester premium microfiber throw with signature puffy cloud bubbles. 150 x 200 cm of pure durable softness."
+          description="Cloud-soft bubble plush throw with signature puffy cloud bubbles. 150 x 200 cm of pure softness. Opening soon."
           primaryButton={{
             text: "Shop Collection",
             href: "#product",
           }}
           items={[
             {
-              value: "100",
-              unit: "%",
-              title: "premium microfiber",
+              value: "6",
+              unit: "",
+              title: "signature shades",
             },
             {
               value: "150 × 200",
@@ -40,9 +40,9 @@ export default function HomePage() {
               title: "big enough to share",
             },
             {
-              value: "100",
-              unit: "%",
-              title: "durable softness",
+              value: "Cloud",
+              unit: "",
+              title: "soft bubble plush",
             },
           ]}
           introDelay={1.6}
@@ -56,7 +56,7 @@ export default function HomePage() {
         <ProductColorPicker
           title="Cloud Bubble Plush Throw"
           accent="Six Signature Shades."
-          subtitle="100% polyester premium microfiber designed with signature puffy cloud bubbles. $44.99 per throw."
+          subtitle="Cloud-soft bubble plush designed with signature puffy cloud bubbles. $44.99 per throw."
           price="$44.99"
         />
       </div>
@@ -65,7 +65,7 @@ export default function HomePage() {
         <TextureCloseUp
           title="Tactile Cloud Softness"
           accent="Feel the Difference."
-          description="Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and soft."
+          description="Made with cloud-soft bubble plush and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and soft."
           imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png"
           imageAlt="Hand feeling the plush Cloud Bubble texture of Get Wrapped blanket"
         />
@@ -75,7 +75,7 @@ export default function HomePage() {
         <ValentineGifting
           title="The Ultimate Valentine's Gift"
           accent="Wrapped in Softness."
-          description="Give the gift of cozy warmth with our Cloud Bubble Plush Throw in romantic Blush or any of our six signature shades. Order by January 20 for delivery by February 14."
+          description="Give the gift of cozy warmth with our Cloud Bubble Plush Throw in romantic Blush or any of our six signature shades. Order by January 20 for the best chance of delivery by February 14."
           imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-blush-valentine-v2.png?_wi=2"
           imageAlt="Get Wrapped Blush Cloud Bubble Plush Blanket as Valentine's gift"
         />
@@ -87,7 +87,7 @@ export default function HomePage() {
           title="Our Story"
           accent="Started in Wisconsin."
           statement="Three friends from a small town in Wisconsin who love giving gifts started Get Wrapped."
-          description="We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. 100% polyester premium microfiber designed to wrap you and your loved ones in cloud-like comfort."
+          description="We created the Cloud Bubble Plush Throw to bring warmth and happiness to every moment. Cloud-soft bubble plush designed to wrap you and your loved ones in cloud-like comfort."
           reels={[
             {
               imageSrc: "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=3",
@@ -123,7 +123,7 @@ export default function HomePage() {
         <ContactPanelForm
           media="image"
           title="Join the Waitlist"
-          accent="Doors open December 29 · Join the waitlist for first dibs"
+          accent="Opening soon · Join the waitlist for first dibs"
           fields={[
             {
               name: "email",
@@ -149,7 +149,7 @@ export default function HomePage() {
             text: "Get First Dibs",
             href: "#",
           }}
-          successText="You're on the list! We'll email you when doors open December 29."
+          successText="You're on the list! Opening soon — we'll email you first."
           sendingText="Reserving your spot..."
           errorText="Could not join waitlist, please check your information and try again"
         />

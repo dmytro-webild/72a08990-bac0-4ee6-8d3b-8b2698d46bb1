@@ -26,7 +26,7 @@ const FaqCircleRows = ({
   items = [
     {
       title: "Material?",
-      description: "100% polyester premium microfiber plush."
+      description: "Cloud-soft bubble plush. Full details are on the care label."
     },
     {
       title: "Size?",
@@ -34,7 +34,7 @@ const FaqCircleRows = ({
     },
     {
       title: "Washing?",
-      description: "Machine wash cold on gentle, tumble dry low, no bleach, no iron, shake to fluff the bubbles."
+      description: "Care instructions are on the label."
     },
     {
       title: "Shipping?",
