@@ -125,6 +125,10 @@ export default function Layout() {
             {
               text: "Refund Policy",
               href: "/refund-policy"
+            },
+            {
+              text: "Contact",
+              href: "/contact"
             }
           ]}
           socials={[
@@ -147,7 +151,9 @@ export default function Layout() {
               ? "#hero"
               : pathname === "/refund-policy"
                 ? "#refund-policy-top"
-                : "#shipping-policy-top"
+                : pathname === "/contact"
+                  ? "#contact-top"
+                  : "#shipping-policy-top"
           }}
           imageSrc="https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-all-colors-stack-v2.png?_wi=1"
           imageAlt="All six colors of Get Wrapped Cloud Bubble Plush Throw stacked"
