@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -6,7 +8,6 @@ import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import FitText from "@/components/library/osmo/utilities/FitText";
-import { useMemo } from "react";
 import type { SocialPlatform } from "@/components/shared/socialPlatforms";
 import Media from "@/components/kit/Media";
 
@@ -117,12 +118,21 @@ const FooterPanelWordmark = ({
                   <ul className="flex flex-col items-start gap-[14px]">
                     {links.map((link, index) => (
                       <li key={index}>
-                        <a
-                          href={link.href}
-                          className="text-[length:1.375rem] leading-[1] tracking-[-0.02em] underline decoration-1 underline-offset-[0.3em] transition-opacity duration-500 hover:opacity-60"
-                        >
-                          {link.text}
-                        </a>
+                        {link.href.startsWith("/") ? (
+                          <RouterLink
+                            to={link.href}
+                            className="text-[length:1.375rem] leading-[1] tracking-[-0.02em] underline decoration-1 underline-offset-[0.3em] transition-opacity duration-500 hover:opacity-60"
+                          >
+                            {link.text}
+                          </RouterLink>
+                        ) : (
+                          <a
+                            href={link.href}
+                            className="text-[length:1.375rem] leading-[1] tracking-[-0.02em] underline decoration-1 underline-offset-[0.3em] transition-opacity duration-500 hover:opacity-60"
+                          >
+                            {link.text}
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>

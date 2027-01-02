@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { Dribbble, Facebook, Github, Globe, Instagram, Linkedin, Mail, Twitter, Youtube } from "lucide-react";
 import { socialName, type SocialPlatform } from "@/components/shared/socialPlatforms";
@@ -79,9 +80,9 @@ const NavbarPillLinks = ({
       >
         <div className="flex items-center justify-between gap-[1rem] min-[94.5rem]:grid min-[94.5rem]:grid-cols-[1fr_auto_1fr]">
           <div className="flex min-w-0 items-center gap-[0.75rem]">
-            <a href="#" className="min-w-0">
+            <Link to="/" className="min-w-0">
               <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-semibold leading-none tracking-[-0.02em] text-foreground pb-[0.2em] -mb-[0.2em]">{brand}</p>
-            </a>
+            </Link>
             {socials.length > 0 && (
               <div className="hidden items-center gap-[0.3rem] min-[94.5rem]:flex">
                 {socials.map((social, i) => {
@@ -106,21 +107,27 @@ const NavbarPillLinks = ({
 
           {navItems.length > 0 && (
             <ul className="hidden items-center gap-[0.6rem] min-[94.5rem]:flex">
-              {navItems.map((item, i) => (
-                <motion.li
-                  key={`${i}-${item.href}`}
-                  initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.3 + i * 0.08 }}
-                >
-                  <a
-                    href={item.href}
-                    className="flex h-[2.25rem] items-center rounded-full bg-background/70 px-[0.7em] font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold leading-none tracking-[var(--label-tracking)] text-foreground transition-colors duration-300 hover:bg-background"
+              {navItems.map((item, i) => {
+                const className = "flex h-[2.25rem] items-center rounded-full bg-background/70 px-[0.7em] font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold leading-none tracking-[var(--label-tracking)] text-foreground transition-colors duration-300 hover:bg-background";
+                return (
+                  <motion.li
+                    key={`${i}-${item.href}`}
+                    initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.3 + i * 0.08 }}
                   >
-                    <p className="whitespace-nowrap">{item.name}</p>
-                  </a>
-                </motion.li>
-              ))}
+                    {item.href.startsWith("/") ? (
+                      <Link to={item.href} className={className}>
+                        <p className="whitespace-nowrap">{item.name}</p>
+                      </Link>
+                    ) : (
+                      <a href={item.href} className={className}>
+                        <p className="whitespace-nowrap">{item.name}</p>
+                      </a>
+                    )}
+                  </motion.li>
+                );
+              })}
             </ul>
           )}
 
@@ -157,16 +164,29 @@ const NavbarPillLinks = ({
             <ul className="flex flex-col gap-[0.5rem]">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`} className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                  <motion.a
-                    href={item.href}
-                    onClick={() => setOpen(false)}
+                  <motion.div
                     initial={reduce ? false : { y: "110%" }}
                     animate={{ y: "0%" }}
                     transition={{ duration: 0.9, ease: EASE, delay: 0.25 + i * 0.06 }}
-                    className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] font-semibold uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]"
                   >
-                    {item.name}
-                  </motion.a>
+                    {item.href.startsWith("/") ? (
+                      <Link
+                        to={item.href}
+                        onClick={() => setOpen(false)}
+                        className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] font-semibold uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]"
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <a
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="block font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] font-semibold uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]"
+                      >
+                        {item.name}
+                      </a>
+                    )}
+                  </motion.div>
                 </li>
               ))}
             </ul>
