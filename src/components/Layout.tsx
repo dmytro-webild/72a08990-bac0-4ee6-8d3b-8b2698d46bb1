@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import NavbarPillLinks from "@/components/navbars/NavbarPillLinks";
 import FooterPanelWordmark from "@/components/sections/footer/FooterPanelWordmark";
-import { isLaunched } from "@/utils/isLaunched";
 
 export default function Layout() {
   return (
@@ -38,11 +37,11 @@ export default function Layout() {
           socials={[
             {
               platform: "instagram",
-              href: "#"
+              href: "https://www.instagram.com/getwrappedstore"
             },
             {
-              platform: "youtube",
-              href: "#"
+              platform: "tiktok",
+              href: "https://www.tiktok.com/@get.wrapped"
             }
           ]}
         />
@@ -82,28 +81,24 @@ export default function Layout() {
               href: "#faq"
             },
             {
-              text: isLaunched() ? "Stay in the loop" : "Join Waitlist",
+              text: "Join Waitlist",
               href: "#contact"
             }
           ]}
           socials={[
             {
               label: "Instagram",
-              href: "#",
+              href: "https://www.instagram.com/getwrappedstore",
               icon: "instagram"
             },
             {
               label: "TikTok",
-              href: "#",
+              href: "https://www.tiktok.com/@get.wrapped",
               icon: "tiktok"
-            },
-            {
-              label: "YouTube",
-              href: "#",
-              icon: "youtube"
             }
           ]}
           copyright="© 2026 Get Wrapped. All rights reserved."
+          address="Get Wrapped · 1835 E. Edgewood Dr., Suite 105 - 549, Appleton, WI 54913"
           credit={{
             text: "Back to top",
             href: "#hero"

@@ -20,7 +20,7 @@ type TextureCloseUpProps = {
 export default function TextureCloseUp({
   title = "Tactile Cloud Softness",
   accent = "Feel the Difference.",
-  description = "Engineered with 100% polyester premium microfiber and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and soft.",
+  description = "Made with cloud-soft bubble plush and signature rounded cloud bubbles. Each bubble catches warmth in soft shadowed valleys while remaining light, fluffy, and soft.",
   imageSrc = "https://cdn.shopify.com/s/files/1/0933/6727/1458/files/getwrapped-texture-hand.png",
   imageAlt = "Hand feeling the plush Cloud Bubble texture of Get Wrapped blanket",
   className,
@@ -46,7 +46,7 @@ export default function TextureCloseUp({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 text-white text-xs sm:text-sm font-medium backdrop-blur-md bg-black/50 p-3.5 rounded-xl border border-white/10">
-              Texture detail: Puffy rounded bubbles & 100% microfiber plush
+              Texture detail: Puffy rounded bubbles & cloud-soft bubble plush
             </div>
           </motion.div>
 
@@ -70,16 +70,16 @@ export default function TextureCloseUp({
                 <span className="text-xs text-muted-foreground">Puffy 3D pillow weave for unmatched tactile plushness.</span>
               </div>
               <div className="p-4 rounded-[var(--radius-card)] bg-card border border-border/40 flex flex-col gap-1">
-                <span className="text-sm font-semibold text-foreground">100% Premium Microfiber</span>
-                <span className="text-xs text-muted-foreground">100% polyester microfiber designed for 100% durable softness.</span>
+                <span className="text-sm font-semibold text-foreground">Cloud-Soft Bubble Plush</span>
+                <span className="text-xs text-muted-foreground">Cloud-soft bubble plush designed for cozy, everyday softness.</span>
               </div>
               <div className="p-4 rounded-[var(--radius-card)] bg-card border border-border/40 flex flex-col gap-1">
                 <span className="text-sm font-semibold text-foreground">150 x 200 cm Dimension</span>
                 <span className="text-xs text-muted-foreground">59 x 79 in dimensions—perfect for sharing or solo cocooning.</span>
               </div>
               <div className="p-4 rounded-[var(--radius-card)] bg-card border border-border/40 flex flex-col gap-1">
-                <span className="text-sm font-semibold text-foreground">Effortless Care</span>
-                <span className="text-xs text-muted-foreground">Machine wash cold gentle, tumble dry low, shake to fluff.</span>
+                <span className="text-sm font-semibold text-foreground">Care Label Included</span>
+                <span className="text-xs text-muted-foreground">Care instructions are on the label.</span>
               </div>
             </div>
 

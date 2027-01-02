@@ -7,8 +7,6 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import MoreTwoTone from "@/components/kit/MoreTwoTone";
 import MoreArrowPill from "@/components/kit/MoreArrowPill";
 import Media from "@/components/kit/Media";
-import { CompactCountdown } from "@/components/ui/Countdown";
-import { isLaunched, getShopifyCartUrl } from "@/utils/isLaunched";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -78,13 +76,12 @@ type ProductColorPickerProps = {
 export default function ProductColorPicker({
   title = "Cloud Bubble Plush Throw",
   accent = "Six Signature Shades.",
-  subtitle = "100% polyester premium microfiber designed with signature puffy cloud bubbles. $44.99 per throw.",
+  subtitle = "Cloud-soft bubble plush designed with signature puffy cloud bubbles. $44.99 per throw.",
   price = "$44.99",
   className,
 }: ProductColorPickerProps) {
   const [selectedColor, setSelectedColor] = useState<ColorOption>(COLORS[0]);
   const kit = useKitMotion();
-  const launched = isLaunched();
 
   const updateFormColor = (colorName: string) => {
     const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
@@ -158,7 +155,7 @@ export default function ProductColorPicker({
                 <span className="text-2xl font-bold text-foreground">{price}</span>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Cloud Bubble Plush Throw · 100% polyester (premium microfiber) · 150 x 200 cm (59 x 79 in)
+                Cloud Bubble Plush Throw · Cloud-soft bubble plush · 150 x 200 cm (59 x 79 in)
               </p>
             </div>
 
@@ -217,7 +214,7 @@ export default function ProductColorPicker({
             <div className="flex flex-col gap-2.5 pt-2">
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Sparkles className="size-4 text-accent shrink-0" />
-                <span><strong className="text-foreground">100% Polyester</strong> (Premium Microfiber)</span>
+                <span><strong className="text-foreground">Cloud-Soft</strong> Bubble Plush</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Check className="size-4 text-accent shrink-0" />
@@ -229,50 +226,29 @@ export default function ProductColorPicker({
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <RefreshCw className="size-4 text-accent shrink-0" />
-                <span><strong className="text-foreground">30-Day Returns</strong> & Machine Washable</span>
+                <span><strong className="text-foreground">30-Day Returns</strong> · Care label included</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <ShieldCheck className="size-4 text-accent shrink-0" />
-                {launched ? (
-                  <span><strong className="text-foreground">Now open</strong> · Buy 2, shipping's on us (US)</span>
-                ) : (
-                  <span><strong className="text-foreground">Doors open December 29</strong> · Join the waitlist for first dibs</span>
-                )}
+                <span><strong className="text-foreground">Opening soon</strong> · Join the waitlist for first dibs</span>
               </div>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-col gap-3 pt-4">
-              {launched ? (
-                <>
-                  <MoreArrowPill
-                    text={`Buy now — ${price}`}
-                    href={getShopifyCartUrl(selectedColor.id, 1)}
-                  />
-                  <a
-                    href={getShopifyCartUrl(selectedColor.id, 2)}
-                    className="inline-flex h-[clamp(2.5rem,2.2rem+1vw,3rem)] items-center justify-center rounded-full border-2 border-foreground/80 px-6 font-[family-name:var(--font-label)] text-[length:var(--text-label)] font-semibold text-foreground hover:bg-foreground hover:text-background transition-colors w-fit"
-                  >
-                    Buy 2, shipping's on us
-                  </a>
-                </>
-              ) : (
-                <div className="flex flex-wrap items-center gap-4">
-                  <MoreArrowPill
-                    text={`Join the Waitlist — ${price} at launch`}
-                    href="#contact"
-                    onClick={() => updateFormColor(selectedColor.name)}
-                  />
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-4 max-w-full">
+                <MoreArrowPill
+                  text="Join the Waitlist"
+                  href="#contact"
+                  onClick={() => updateFormColor(selectedColor.name)}
+                  className="max-w-full"
+                />
+              </div>
 
               {/* Trust Row */}
               <p className="text-xs text-muted-foreground font-medium pt-1">
-                30-day returns · Machine washable · Ships in 1–3 business days
+                30-day returns · Ships in 1–3 business days
               </p>
-
-              {/* Compact Live Countdown */}
-              <CompactCountdown />
             </div>
           </div>
         </div>

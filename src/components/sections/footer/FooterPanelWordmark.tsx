@@ -26,6 +26,7 @@ type FooterPanelWordmarkProps = {
   links?: Link[];
   socials?: Social[];
   copyright?: string;
+  address?: string;
   credit?: Link;
   model?: ModelChapter;
   ariaLabel?: string;
@@ -60,11 +61,11 @@ const FooterPanelWordmark = ({
     { text: "Join Waitlist", href: "#contact" },
   ],
   socials = [
-    { label: "Instagram", href: "#", icon: "instagram" },
-    { label: "TikTok", href: "#", icon: "tiktok" },
-    { label: "YouTube", href: "#", icon: "youtube" },
+    { label: "Instagram", href: "https://www.instagram.com/getwrappedstore", icon: "instagram" },
+    { label: "TikTok", href: "https://www.tiktok.com/@get.wrapped", icon: "tiktok" },
   ],
   copyright = "© 2026 Get Wrapped. All rights reserved.",
+  address = "Get Wrapped · 1835 E. Edgewood Dr., Suite 105 - 549, Appleton, WI 54913",
   credit = { text: "Back to top", href: "#hero" },
   model,
   ariaLabel,
@@ -153,12 +154,17 @@ const FooterPanelWordmark = ({
             <FitText lines={wordmarkLines} ariaLabel={wordmark} className="text-foreground" lineClassName="text-center text-[length:var(--text-display)] font-bold leading-[0.8] tracking-[-0.03em]" />
           </div>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-foreground/15 py-[22px] lg:py-[28px]">
-          <p className="text-[length:1.125rem] leading-[0.92] tracking-[-0.02em]">{copyright}</p>
-          {credit && (
-            <a href={credit.href} className="text-[length:1.125rem] leading-[0.92] tracking-[-0.02em] underline decoration-1 underline-offset-[0.3em]">
-              {credit.text}
-            </a>
+        <div className="flex flex-col gap-2 border-t border-foreground/15 py-[22px] lg:py-[28px]">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="text-[length:1.125rem] leading-[0.92] tracking-[-0.02em]">{copyright}</p>
+            {credit && (
+              <a href={credit.href} className="text-[length:1.125rem] leading-[0.92] tracking-[-0.02em] underline decoration-1 underline-offset-[0.3em]">
+                {credit.text}
+              </a>
+            )}
+          </div>
+          {address && (
+            <p className="text-xs leading-[1.3] text-muted-foreground">{address}</p>
           )}
         </div>
       </footer>

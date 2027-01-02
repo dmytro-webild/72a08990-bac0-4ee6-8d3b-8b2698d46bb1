@@ -24,7 +24,7 @@ const MoreArrowPill = ({ text, href = "#", tone = "primary", className, type, on
     <Tag
       {...(type ? { type } : { href })}
       onClick={onClick}
-      className={cn("group inline-flex h-[clamp(2.5rem,2.2rem+1vw,3rem)] shrink-0 items-center outline-none [--b:clamp(2.5rem,2.2rem+1vw,3rem)]", className)}
+      className={cn("group inline-flex max-w-full h-[clamp(2.5rem,2.2rem+1vw,3rem)] shrink-0 items-center outline-none [--b:clamp(2.5rem,2.2rem+1vw,3rem)]", className)}
     >
       <div aria-hidden="true" className="flex h-full w-[var(--b)] shrink-0 items-center justify-center transition-[width] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:w-0 group-focus-visible:w-0">
         <div className={cn("flex size-[var(--b)] shrink-0 items-center justify-center rounded-full transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-0 group-hover:-rotate-90 group-focus-visible:scale-0", fill)}>{arrow}</div>
